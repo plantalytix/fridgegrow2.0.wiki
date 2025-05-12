@@ -5,7 +5,7 @@
 1. <a href="#inhalt">Was beinhaltet das Repository?</a>
 1. <a href="#ideen">Welche Möglichkeiten ergeben sich durch eine eigene Steuerung des Fridge Grow 2.0?</a>
 1. <a href="#hardware">Was ist für den Betrieb notwendig?</a>
-1. <a href="#installationsanleitung">Installationsanleitung</a>
+1. <a href="#installationsanleitung">Schritt-für-Schritt Installationsanleitung</a>
 1. <a href="#kurzanleitung">Kurzanleitung der Steuerung</a>
 
 
@@ -38,6 +38,7 @@ Das Repository beinhaltet die notwendigen Konfigurationsdateien für eine extern
 * InfluxDB (ein Datenbankmanagementsystem)
 * Node-RED (ein grafisches Programmierwerkzeug)
 * Grafana (eine Anwendung zur grafischen Darstellung von Daten)
+Durch den Einsatz von Docker ist der Betrieb in jedem modernen Betriebssystem möglich (Linux, Windows, Mac, Raspberry Pi OS, etc.).
 
 <a name="ideen" />
 
@@ -56,7 +57,7 @@ Individuelle Steuerungen ermöglichen es, &ldquo;Fridge Grow 2.0&rdquo; für Anw
 
 <a name="hardware" />
 
-## Was ist für den Betrieb notwendig?
+## Was ist für den Betrieb technisch notwendig?
 
 * Das Growbox Komplettset &ldquo;Fridge Grow 2.0&rdquo; von Plantalytix ([hier](https://shop.plantalytix.com/https/shopplantalytixcom/Growbox-Komplettset-Fridge-Grow-20) zu bestellen) mit der Firmware-Version ??? oder höher.
 * Einen Computer, der während des Betriebs immer laufen muss (PC, Server, Mini-PC oder Ähnliches). Die genauen Anforderungen sind unten in der <a href="#installationsanleitung">Installationsanleitung</a> zu finden.
@@ -64,12 +65,17 @@ Individuelle Steuerungen ermöglichen es, &ldquo;Fridge Grow 2.0&rdquo; für Anw
 * Für die Installation eine Internetverbindung und ca. ??? MB Datenvolumen.
 
 <a name="installationsanleitung" />
-
-## Installationsanleitung (Artikel ist noch in Bearbeitung)
+## Schritt-für-Schritt Installationsanleitung (Artikel ist noch in Bearbeitung???)
+Die Installationsanleitung im Groben ist Plattformunabhängig und somit für aktuell gehaltene Betriebssysteme (Linux, Windows, Mac, Raspberry Pi OS, etc.) gütlig. In Links auf externe Anleitungen dort bitte immer die Anleitung für das entsprechende Betriebssystem verwenden.
+Die detaillierten Angaben dieser Anleitung sind nur für Ubuntu gültig und getestet. In anderen Betriebssystemen können andere Vorgänge nötig sein. An kritischen Stellen ist dies erwähnt.
 
 ### Voraussetzungen
-Das brauchst du im Detail: (tbc)
-WLAN
+Das brauchst du im Detail:
+1. Einen Computer, der während des Betriebs immer laufen muss (PC, Server, Mini-PC oder Ähnliches).
+2. Ein Betriebssystem, welches up-to-date ist. Idealerweise linux-basierend, z.B. Ubuntu.
+2. Ein gemeinsames WLAN, mit dem die Growbox und der Computer verbunden sind.
+2. Eine fixe IP für den verwendeten Computer.
+
 ### Einstellen des Moduls der Growbox
 ### Installation von Docker
 ### Herunterladen des Respositorys
