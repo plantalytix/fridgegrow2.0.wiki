@@ -69,6 +69,7 @@ Individuelle Steuerungen ermöglichen es, &ldquo;Fridge Grow 2.0&rdquo; für Anw
 
 ### Voraussetzungen
 Das brauchst du im Detail: (tbc)
+WLAN
 ### Einstellen des Moduls der Growbox
 ### Installation von Docker
 ### Herunterladen des Respositorys
