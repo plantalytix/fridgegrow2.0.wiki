@@ -33,13 +33,13 @@ Plantalytix bietet für dieses Repository und den Betrieb der Growbox im Arbeits
 
 ## Was beinhaltet das Repository?
 
-Das Repository beinhaltet die notwendigen Konfigurationsdateien für eine externe Steuerung der Growbox &ldquo;Fridge Grow 2.0&rdquo;. Es handelt sich um ein Mimimalbeispiel, von dem ausgehend eigene externe Steuerungen (&ldquo;Klimaprogramme&rdquo; oder &ldquo;workmodes&rdquo;) programmiert werden können. Die Steuerung wird mit Docker-Containern von folgenden Anwendungen realisiert:
+Das Repository beinhaltet die notwendigen Konfigurationsdateien für eine externe Steuerung der Growbox &ldquo;Fridge Grow 2.0&rdquo;. Es handelt sich um ein Mimimalbeispiel, von dem ausgehend eigene externe Steuerungen (&ldquo;Klimaprogramme&rdquo;, &ldquo;workmodes&rdquo; oder &ldquo;Arbeitsmodi&rdquo;) programmiert werden können. Die Steuerung wird mit Docker-Containern von folgenden Anwendungen realisiert:
 * Eclipse Mosquitto (ein MQTT-Broker)
 * InfluxDB (ein Datenbankmanagementsystem)
 * Node-RED (ein grafisches Programmierwerkzeug)
 * Grafana (eine Anwendung zur grafischen Darstellung von Daten)
 
-Durch den Einsatz von Docker ist der Betrieb in jedem modernen Betriebssystem möglich (Linux, Windows, Mac, Raspberry Pi OS, etc.).
+Durch den Einsatz von Docker-Containern ist der Betrieb in jedem modernen Betriebssystem möglich (Linux, Windows, Mac, Raspberry Pi OS, etc.).
 
 <a name="ideen" />
 
@@ -49,6 +49,7 @@ Individuelle Steuerungen ermöglichen es, &ldquo;Fridge Grow 2.0&rdquo; für Anw
 * Thermocycler
 * Klimakammer
 * Kontrollierte Atmosphäre
+* Kontrollierte Entfeuchtung
 * Molekularküche
 * Pasten- und Salbenherstellung
 * Kontrollierte Abkühlung
@@ -63,21 +64,30 @@ Individuelle Steuerungen ermöglichen es, &ldquo;Fridge Grow 2.0&rdquo; für Anw
 * Das Growbox Komplettset &ldquo;Fridge Grow 2.0&rdquo; von Plantalytix ([hier](https://shop.plantalytix.com/https/shopplantalytixcom/Growbox-Komplettset-Fridge-Grow-20) zu bestellen) mit der Firmware-Version ??? oder höher.
 * Einen Computer, der während des Betriebs immer laufen muss (PC, Server, Mini-PC oder Ähnliches). Die genauen Anforderungen sind unten in der <a href="#installationsanleitung">Installationsanleitung</a> zu finden.
 * Ein gemeinsames WLAN, mit dem die Growbox und der Computer verbunden sind.
-* Für die Installation eine Internetverbindung und ca. ??? MB Datenvolumen.
+* Für die Installation eine schnelle Internetverbindung und ca. 550 MB Datenvolumen.
 
 <a name="installationsanleitung" />
-## Schritt-für-Schritt Installationsanleitung (Artikel ist noch in Bearbeitung???)
-Die Installationsanleitung im Groben ist Plattformunabhängig und somit für aktuell gehaltene Betriebssysteme (Linux, Windows, Mac, Raspberry Pi OS, etc.) gütlig. In Links auf externe Anleitungen dort bitte immer die Anleitung für das entsprechende Betriebssystem verwenden.
-Die detaillierten Angaben dieser Anleitung sind nur für Ubuntu gültig und getestet. In anderen Betriebssystemen können andere Vorgänge nötig sein. An kritischen Stellen ist dies erwähnt.
 
-### Voraussetzungen
-Das brauchst du im Detail:
+## Schritt-für-Schritt Installationsanleitung (Artikel ist noch in Bearbeitung???)
+Die Installationsanleitung im Groben ist Plattformunabhängig und somit für aktuell gehaltene Betriebssysteme (Linux, Windows, Mac, Raspberry Pi OS, etc.) gütlig. In Links auf externe Anleitungen dort bitte immer die Anleitung für das entsprechende Betriebssystem verwenden.\
+Die detaillierten Schritte dieser Anleitung sind für Ubuntu gültig und getestet. Einzelne Vorgehensweisen können in anderen Betriebssystemen abwewichen. An kritischen Stellen ist dies erwähnt.
+
+<a name="installationsschritt1" />
+
+### 1. Die Umgebung aufsetzen
+Folgendes muss für den "direct"-workmode vorhanden sein. __Nur wenn die folgenden vier Punkte erfüllt sind, ist der Betrieb im "direct"-workmode möglich!__
 1. Einen Computer, der während des Betriebs immer laufen muss (PC, Server, Mini-PC oder Ähnliches).
 2. Ein Betriebssystem, welches up-to-date ist. Idealerweise linux-basierend, z.B. Ubuntu.
-2. Ein gemeinsames WLAN, mit dem die Growbox und der Computer verbunden sind.
-2. Eine fixe IP für den verwendeten Computer.
+3. Ein gemeinsames WLAN, mit dem die Growbox und der Computer verbunden sind. Das Verbinden der Growbox mit dem WLAN ("Heimnetzwerk") ist in der Originalbetriebsanleitung von Fridge Grow 2.0 unter dem Kaptiel "Verbindung mit dem Heimnetzwerk" zu finden. Die Originalbetriebsanleitung findest du im [Infohub](https://www.plantalytix.com/infohub/) von plantalytix unter "Download" (direkter Link [hier](https://www.plantalytix.com/?jet_download=606673f4f8d551bdc11256d842a258e905341743)).
+4. Eine fixe IP für den verwendeten Computer.
 
-### Einstellen des Moduls der Growbox
+### 2. Einstellen des Moduls (Einschub) der Growbox
+Voraussetzung: alle Punkte von <a href="#installationsschritt1">"Die Umgebung aufsetzen"</a> sind erfüllt. Danach kann hier weitergemacht werden:
+1. Gehe im Menü des Displays auf "???" und wähle dort "direct???". Das Navigieren am Display ist in der Originalbetriebsanleitung im Kapitel "Einstellungen direkt über das Display vornehmen" erklärt.
+2. Gehe im Untermenü des Displays auf "???" und gib die fixe IP des Computers ein.
+
+### 3. Überprüfen, ob die Verbindung mit dem MQTT-Server aktiv ist
+
 ### Installation von Docker
 ### Herunterladen des Respositorys
 ### Starten der Docker-Container
