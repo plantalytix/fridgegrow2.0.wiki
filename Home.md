@@ -27,17 +27,18 @@ Das Repository bietet erfahrenen und technisch versierten AnwenderInnen der Grow
 
 Für den regulären Gebrauch der Growbox ist dieses Repository nicht geeignet. Dafür wird die Verwendung der vollautomatischen Klimaprogramme von &ldquo;Fridge Grow 2.0&rdquo; empfohlen.
 
-Plantalytix bietet für dieses Repository und den Betrieb der Growbox im Betriebsmodus "???externe Steuerung" __KEINEN SUPPORT__.
+Plantalytix bietet für dieses Repository und den Betrieb der Growbox im Arbeitsmodus (workmode) "direct" __KEINEN SUPPORT__.
 
 <a name="inhalt" />
 
 ## Was beinhaltet das Repository?
 
-Das Repository beinhaltet die notwendigen Konfigurationsdateien für eine externe Steuerung der Growbox &ldquo;Fridge Grow 2.0&rdquo;. Es handelt sich um ein Mimimalbeispiel, von dem ausgehend eigene externe Steuerungen (&ldquo;Klimaprogramme&rdquo;) programmiert werden können. Die Steuerung wird mit Docker-Containern von folgenden Anwendungen realisiert:
+Das Repository beinhaltet die notwendigen Konfigurationsdateien für eine externe Steuerung der Growbox &ldquo;Fridge Grow 2.0&rdquo;. Es handelt sich um ein Mimimalbeispiel, von dem ausgehend eigene externe Steuerungen (&ldquo;Klimaprogramme&rdquo; oder &ldquo;workmodes&rdquo;) programmiert werden können. Die Steuerung wird mit Docker-Containern von folgenden Anwendungen realisiert:
 * Eclipse Mosquitto (ein MQTT-Broker)
 * InfluxDB (ein Datenbankmanagementsystem)
 * Node-RED (ein grafisches Programmierwerkzeug)
 * Grafana (eine Anwendung zur grafischen Darstellung von Daten)
+
 Durch den Einsatz von Docker ist der Betrieb in jedem modernen Betriebssystem möglich (Linux, Windows, Mac, Raspberry Pi OS, etc.).
 
 <a name="ideen" />
