@@ -64,13 +64,14 @@ Individuelle Steuerungen ermöglichen es, &ldquo;Fridge Grow 2.0&rdquo; für Anw
 * Das Growbox Komplettset &ldquo;Fridge Grow 2.0&rdquo; von Plantalytix ([hier](https://shop.plantalytix.com/https/shopplantalytixcom/Growbox-Komplettset-Fridge-Grow-20) zu bestellen) mit der Firmware-Version ??? oder höher.
 * Einen Computer, der während des Betriebs immer laufen muss (PC, Server, Mini-PC oder Ähnliches). Die genauen Anforderungen sind unten in der <a href="#installationsanleitung">Installationsanleitung</a> zu finden.
 * Ein gemeinsames WLAN, mit dem die Growbox und der Computer verbunden sind.
-* Für die Installation eine schnelle Internetverbindung und ca. 550 MB Datenvolumen.
+* Für die Installation eine schnelle Internetverbindung des Computers und ca. 550 MB Datenvolumen.
 
 <a name="installationsanleitung" />
 
 ## Schritt-für-Schritt Installationsanleitung (Artikel ist noch in Bearbeitung???)
-Die Installationsanleitung im Groben ist Plattformunabhängig und somit für aktuell gehaltene Betriebssysteme (Linux, Windows, Mac, Raspberry Pi OS, etc.) gütlig. In Links auf externe Anleitungen dort bitte immer die Anleitung für das entsprechende Betriebssystem verwenden.\
-Die detaillierten Schritte dieser Anleitung sind für Ubuntu gültig und getestet. Einzelne Vorgehensweisen können in anderen Betriebssystemen abwewichen. An kritischen Stellen ist dies erwähnt.
+Die meisten Schritte der Installationsanleitung sind Plattformunabhängig und somit für aktuell gehaltene Betriebssysteme (Linux, Windows, Mac, Raspberry Pi OS, etc.) gütlig. In Links auf externe Anleitungen dort bitte immer die Anleitung für das entsprechende Betriebssystem verwenden.\
+Einige Schritte dieser Anleitung sind für Ubuntu gültig und getestet. Die Vorgehensweise in diesen Schritten kann in anderen Betriebssystemen abweichen. An kritischen Stellen ist dies erwähnt.\
+Die Inbetriebnahme und die Bedienung des Moduls der Growbox sind ausführlich in der Originalbetriebsanleitung von Fridge Grow 2.0 beschrieben. Es wird daher oft auf diese Betriebsanleitung verwiesen. Lade sie dir daher bitte runter und mache dich damit vertraut. Finden kannst du sie im [Infohub](https://www.plantalytix.com/infohub/) von plantalytix unter "Download" oder im direkten Link [hier](https://www.plantalytix.com/?jet_download=606673f4f8d551bdc11256d842a258e905341743)).
 
 <a name="installationsschritt1" />
 
@@ -78,19 +79,24 @@ Die detaillierten Schritte dieser Anleitung sind für Ubuntu gültig und geteste
 Folgendes muss für den "direct"-workmode vorhanden sein. __Nur wenn die folgenden vier Punkte erfüllt sind, ist der Betrieb im "direct"-workmode möglich!__
 1. Einen Computer, der während des Betriebs immer laufen muss (PC, Server, Mini-PC oder Ähnliches).
 2. Ein Betriebssystem, welches up-to-date ist. Idealerweise linux-basierend, z.B. Ubuntu.
-3. Ein gemeinsames WLAN, mit dem die Growbox und der Computer verbunden sind. Das Verbinden der Growbox mit dem WLAN ("Heimnetzwerk") ist in der Originalbetriebsanleitung von Fridge Grow 2.0 unter dem Kaptiel "Verbindung mit dem Heimnetzwerk" zu finden. Die Originalbetriebsanleitung findest du im [Infohub](https://www.plantalytix.com/infohub/) von plantalytix unter "Download" (direkter Link [hier](https://www.plantalytix.com/?jet_download=606673f4f8d551bdc11256d842a258e905341743)).
+3. Ein gemeinsames WLAN, mit dem die Growbox und der Computer verbunden sind. Das Verbinden der Growbox mit dem WLAN ist in der Originalbetriebsanleitung von Fridge Grow 2.0 unter dem Kaptiel "Verbindung mit dem Heimnetzwerk" zu finden (in der Originalbetriebsanleitung wird das WLAN "Heimnetzwerk" genannt).
 4. Eine fixe IP für den verwendeten Computer.
+5. Am Computer einen Ordner erstellen, wo die Daten der Docker-Container (inklusive Messdaten) liegen werden. In Ubuntu bietet sich z.B. der Ordner `~/plantalytix` an
+
+### 2. Installation von Docker
+
+### Herunterladen des Respositorys
+### Starten der Docker-Container
+
 
 ### 2. Einstellen des Moduls (Einschub) der Growbox
-Voraussetzung: alle Punkte von <a href="#installationsschritt1">"Die Umgebung aufsetzen"</a> sind erfüllt. Danach kann hier weitergemacht werden:
+Voraussetzung: alle Punkte von <a href="#installationsschritt1">"Die Umgebung aufsetzen"</a> sind erfüllt. Danach kannst du hier weitermachen:
 1. Gehe im Menü des Displays auf "???" und wähle dort "direct???". Das Navigieren am Display ist in der Originalbetriebsanleitung im Kapitel "Einstellungen direkt über das Display vornehmen" erklärt.
 2. Gehe im Untermenü des Displays auf "???" und gib die fixe IP des Computers ein.
+3. ???Die Rückmeldung am Display abwarten.???
 
 ### 3. Überprüfen, ob die Verbindung mit dem MQTT-Server aktiv ist
 
-### Installation von Docker
-### Herunterladen des Respositorys
-### Starten der Docker-Container
 
 <a name="kurzanleitung" />
 
