@@ -96,8 +96,8 @@ Folgendes muss für den "direct"-workmode vorhanden sein. __Nur wenn die folgend
 
 ### 4. Starten der Docker-Container
 1. Navigiere in den oben entpackten Ordner und dort in den Unterordner `plantalytix`. Darin findest du die Datei `compose.yaml`. Diese Datei muss mit Docker gestartet werden. Im Folgenden ist dies für Ubuntu erklärt:
-   2. Öffne ein Terminal und navigiere in den Ordner, in dem die Datei `compose.yaml` liegt.
-   2. Führe folgenden Befehl aus: `docker compose up -d`
+    2. Öffne ein Terminal und navigiere in den Ordner, in dem die Datei `compose.yaml` liegt.
+    2. Führe folgenden Befehl aus: `docker compose up -d`
 
 ### 5. Überprüfen, ob die Verbindung mit dem MQTT-Server aktiv ist
 
