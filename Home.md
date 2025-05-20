@@ -81,21 +81,33 @@ Folgendes muss für den "direct"-workmode vorhanden sein. __Nur wenn die folgend
 2. Ein Betriebssystem, welches up-to-date ist. Idealerweise linux-basierend, z.B. Ubuntu.
 3. Ein gemeinsames WLAN, mit dem die Growbox und der Computer verbunden sind. Das Verbinden der Growbox mit dem WLAN ist in der Originalbetriebsanleitung von Fridge Grow 2.0 unter dem Kaptiel "Verbindung mit dem Heimnetzwerk" zu finden (in der Originalbetriebsanleitung wird das WLAN "Heimnetzwerk" genannt).
 4. Eine fixe IP für den verwendeten Computer.
-5. Am Computer einen Ordner erstellen, wo die Daten der Docker-Container (inklusive Messdaten) liegen werden. In Ubuntu bietet sich z.B. der Ordner `~/plantalytix` an
+5. Am Computer ein Speicherplatz, wo die Daten der Docker-Container (inklusive Messdaten) liegen werden. Auf diesem Platz wird der unten genannte Ordner `fridgegrow2.0-main` entpackt werden. Dieser Ordner muss auch für nicht-root (nicht-Admin) Benutzer volle Zugriffsrechte erlauben. Für die Installation werden ca. ??? MB Speicherplatz benötigt. Mit der Zeit wird der Platzbedarf Aufgrund der Messdaten anwachsen.
 
 ### 2. Installation von Docker
+1. Auf [dieser Seite](https://docs.docker.com/engine/install/) findest du die Links zu den Installationsanleitungen für die `Docker Engine` (für Linux-basierte Systeme wie z.B. Ubuntu und Raspberry Pi OS) und `Docker Desktop` (für macOS und Windows). Folge dem Link für das Betriebssystem deines Computers und installiere Docker wie dort beschrieben. Beachte die dort beschriebenen Systemvoraussetzungen.
+2. Vergewissere dich, dass Docker erfolgreich installiert wurde, z.B. mit dem `hello-world` Docker Image. Die Anleitung dazu ist üblicherweise in der Docker-Installationsanleitung am Schluss zu finden.
+3. Nach der Installation müssen Einstellungen gesetzt werden, damit Docker und die nötigen Container verlässlich laufen. Dies hat mit User-Rechten in den Betriebssystemen zu tun. Für Linux-basierte Betriebssysteme ist der Schritt ["Manage Docker as a non-root user"](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) notwendig. Für andere Systeme ist dieser Schritt in der jeweiligen Installationsanleitung zu finden.
 
-### Herunterladen des Respositorys
-### Starten der Docker-Container
 
+### 3. Herunterladen des Respositorys
+1. Lade folgende zip-Datei auf deinen Computer: https://github.com/plantalytix/fridgegrow2.0/archive/refs/heads/main.zip
+2. Entpacke den darin enthaltenen Ordner `fridgegrow2.0-main` an den oben ausgewählten Platz, wo auch nicht-root (nicht-Admin) Benutzer volle Zugriffsrechte haben. In Ubuntu bietet sich das eigene Home-Verzeichnis (`~/`) an.
+3. Vergewissere dich nochmals, dass nicht-root (nicht-Admin) Benutzer volle Zugriffsrechte auf den gespeicherten Ordner und alle sub-Ordner und darin enthaltene Dateien haben.
 
-### 2. Einstellen des Moduls (Einschub) der Growbox
+### 4. Starten der Docker-Container
+1. Navigiere in den oben entpackten Ordner und dort in den Unterordner `plantalytix`. Darin findest du die Datei `compose.yaml`. Diese Datei muss mit Docker gestartet werden. Im Folgenden ist dies für Ubuntu erklärt:
+   2. Öffne ein Terminal und navigiere in den Ordner, in dem die Datei `compose.yaml` liegt.
+   2. Führe folgenden Befehl aus: `docker compose up -d`
+
+### 5. Überprüfen, ob die Verbindung mit dem MQTT-Server aktiv ist
+
+### 8. Einstellen des Moduls (Einschub) der Growbox
 Voraussetzung: alle Punkte von <a href="#installationsschritt1">"Die Umgebung aufsetzen"</a> sind erfüllt. Danach kannst du hier weitermachen:
 1. Gehe im Menü des Displays auf "???" und wähle dort "direct???". Das Navigieren am Display ist in der Originalbetriebsanleitung im Kapitel "Einstellungen direkt über das Display vornehmen" erklärt.
 2. Gehe im Untermenü des Displays auf "???" und gib die fixe IP des Computers ein.
 3. ???Die Rückmeldung am Display abwarten.???
 
-### 3. Überprüfen, ob die Verbindung mit dem MQTT-Server aktiv ist
+
 
 
 <a name="kurzanleitung" />
