@@ -62,50 +62,106 @@ Individuelle Steuerungen ermöglichen es, &ldquo;Fridge Grow 2.0&rdquo; für Anw
 ## Was ist für den Betrieb technisch notwendig?
 
 * Das Growbox Komplettset &ldquo;Fridge Grow 2.0&rdquo; von Plantalytix ([hier](https://shop.plantalytix.com/https/shopplantalytixcom/Growbox-Komplettset-Fridge-Grow-20) zu bestellen) mit der Firmware-Version ??? oder höher.
-* Einen Computer, der während des Betriebs immer laufen muss (PC, Server, Mini-PC oder Ähnliches). Die genauen Anforderungen sind unten in der <a href="#installationsanleitung">Installationsanleitung</a> zu finden.
+* Einen Steuerungscomputer, der während des Betriebs immer laufen muss (PC, Server, Mini-PC oder Ähnliches). Die genauen Anforderungen sind unten in der <a href="#installationsanleitung">Installationsanleitung</a> zu finden.
 * Ein gemeinsames WLAN, mit dem die Growbox und der Computer verbunden sind.
 * Für die Installation eine schnelle Internetverbindung des Computers und ca. 550 MB Datenvolumen.
 
 <a name="installationsanleitung" />
 
 ## Schritt-für-Schritt Installationsanleitung (Artikel ist noch in Bearbeitung???)
-Die meisten Schritte der Installationsanleitung sind Plattformunabhängig und somit für aktuell gehaltene Betriebssysteme (Linux, Windows, Mac, Raspberry Pi OS, etc.) gütlig. In Links auf externe Anleitungen dort bitte immer die Anleitung für das entsprechende Betriebssystem verwenden.\
-Einige Schritte dieser Anleitung sind für Ubuntu gültig und getestet. Die Vorgehensweise in diesen Schritten kann in anderen Betriebssystemen abweichen. An kritischen Stellen ist dies erwähnt.\
+Diese Anleitung ist gültig für einen Steuerunscomputer, der mit Ubuntu oder einer anderen Linux-Distribution (z.B. Raspberry Pi OS) läuft. Für andere Betriebssysteme müssen die Schritte entsprechend angepasst werden. Dies ist von dem/der AnwenderIn selbst zu recherchieren. In Links auf externe Anleitungen dort bitte immer die Anleitung für das entsprechende Betriebssystem verwenden.\
 Die Inbetriebnahme und die Bedienung des Moduls der Growbox sind ausführlich in der Originalbetriebsanleitung von Fridge Grow 2.0 beschrieben. Es wird daher oft auf diese Betriebsanleitung verwiesen. Lade sie dir daher bitte runter und mache dich damit vertraut. Finden kannst du sie im [Infohub](https://www.plantalytix.com/infohub/) von plantalytix unter "Download" oder im direkten Link [hier](https://www.plantalytix.com/?jet_download=606673f4f8d551bdc11256d842a258e905341743)).
 
 <a name="installationsschritt1" />
 
 ### 1. Die Umgebung aufsetzen
 Folgendes muss für den "direct"-workmode vorhanden sein. __Nur wenn die folgenden vier Punkte erfüllt sind, ist der Betrieb im "direct"-workmode möglich!__
-1. Einen Computer, der während des Betriebs immer laufen muss (PC, Server, Mini-PC oder Ähnliches).
+1. Einen Steuerungscomputer, der während des Betriebs immer laufen muss (PC, Server, Mini-PC oder Ähnliches).
 2. Ein Betriebssystem, welches up-to-date ist. Idealerweise linux-basierend, z.B. Ubuntu.
 3. Ein gemeinsames WLAN, mit dem die Growbox und der Computer verbunden sind. Das Verbinden der Growbox mit dem WLAN ist in der Originalbetriebsanleitung von Fridge Grow 2.0 unter dem Kaptiel "Verbindung mit dem Heimnetzwerk" zu finden (in der Originalbetriebsanleitung wird das WLAN "Heimnetzwerk" genannt).
 4. Eine fixe IP für den verwendeten Computer.
-5. Am Computer ein Speicherplatz, wo die Daten der Docker-Container (inklusive Messdaten) liegen werden. Auf diesem Platz wird der unten genannte Ordner `fridgegrow2.0-main` entpackt werden. Dieser Ordner muss auch für nicht-root (nicht-Admin) Benutzer volle Zugriffsrechte erlauben. Für die Installation werden ca. ??? MB Speicherplatz benötigt. Mit der Zeit wird der Platzbedarf Aufgrund der Messdaten anwachsen.
+5. Am Steuerungscomputer ein Speicherplatz, wo die Daten der Docker-Container (inklusive Messdaten) liegen werden. Auf diesem Platz wird der unten genannte Ordner `fridgegrow2.0-main` entpackt werden. Dieser Ordner muss auch für nicht-root (nicht-Admin) Benutzer volle Zugriffsrechte erlauben. Für die Installation werden ca. ??? MB Speicherplatz benötigt. Mit der Zeit wird der Platzbedarf Aufgrund der Messdaten anwachsen.
 
 ### 2. Installation von Docker
 1. Auf [dieser Seite](https://docs.docker.com/engine/install/) findest du die Links zu den Installationsanleitungen für die `Docker Engine` (für Linux-basierte Systeme wie z.B. Ubuntu und Raspberry Pi OS) und `Docker Desktop` (für macOS und Windows). Folge dem Link für das Betriebssystem deines Computers und installiere Docker wie dort beschrieben. Beachte die dort beschriebenen Systemvoraussetzungen.
 2. Vergewissere dich, dass Docker erfolgreich installiert wurde, z.B. mit dem `hello-world` Docker Image. Die Anleitung dazu ist üblicherweise in der Docker-Installationsanleitung am Schluss zu finden.
 3. Nach der Installation müssen Einstellungen gesetzt werden, damit Docker und die nötigen Container verlässlich laufen. Dies hat mit User-Rechten in den Betriebssystemen zu tun. Für Linux-basierte Betriebssysteme ist der Schritt ["Manage Docker as a non-root user"](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) notwendig. Für andere Systeme ist dieser Schritt in der jeweiligen Installationsanleitung zu finden.
 
-
 ### 3. Herunterladen des Respositorys
 1. Lade folgende zip-Datei auf deinen Computer: https://github.com/plantalytix/fridgegrow2.0/archive/refs/heads/main.zip
-2. Entpacke den darin enthaltenen Ordner `fridgegrow2.0-main` an den oben ausgewählten Platz, wo auch nicht-root (nicht-Admin) Benutzer volle Zugriffsrechte haben. In Ubuntu bietet sich das eigene Home-Verzeichnis (`~/`) an.
-3. Vergewissere dich nochmals, dass nicht-root (nicht-Admin) Benutzer volle Zugriffsrechte auf den gespeicherten Ordner und alle sub-Ordner und darin enthaltene Dateien haben.
+2. Entpacke den darin enthaltenen Ordner `fridgegrow2.0-main` an den oben ausgewählten Speicherplatz, wo auch nicht-root Benutzer volle Zugriffsrechte haben. In Ubuntu bietet sich das eigene Home-Verzeichnis (`~/`) an.
+3. Vergewissere dich nochmals, dass nicht-root Benutzer volle Zugriffsrechte auf den gespeicherten Ordner und alle sub-Ordner und darin enthaltene Dateien haben.
 
 ### 4. Starten der Docker-Container
-1. Navigiere in den oben entpackten Ordner und dort in den Unterordner `plantalytix`. Darin findest du die Datei `compose.yaml`. Diese Datei muss mit Docker gestartet werden. Im Folgenden ist dies für Ubuntu erklärt:
+1. Navigiere in den oben entpackten Ordner und dort in den Unterordner `plantalytix`. Darin findest du die Datei `compose.yaml`. Diese Datei muss mit Docker gestartet werden. In Linux funktioniert das so:
    * Öffne ein Terminal und navigiere in den Ordner, in dem die Datei `compose.yaml` liegt.
    * Führe folgenden Befehl aus: `docker compose up -d`
+2. Beim ersten Ausführen von Docker werden die nötigen Dateien heruntergeladen (ca. ??? MB). Danach werden die Docker Services geladen. Diese sind die Container
+   * plantalytix-mosquitto
+   * plantalytix-influxdb
+   * plantalytix-nodered
+   * plantalytix-grafana
+sowie das Docker-Netzwerk
+   * plantalytix_default.
+Im Terminal sieht dies nach erfolgreichem Starten typischerweise so aus:
+[[/images/dockerContainersUp.png]]
+3. Falls ein Service nicht erfolgreich startet, dann muss dies behoben werden, bevor die weiteren Installationsschritte ausgeführt werden. Dazu bitte das Internet zu Docker befragen. Der Befehl 'docker compose logs -f` ist auch hilfreich. Dieser Befehl zeigt alle Log-Einträge der Services an.
 
-### 5. Überprüfen, ob die Verbindung mit dem MQTT-Server aktiv ist
-
-### 8. Einstellen des Moduls (Einschub) der Growbox
-Voraussetzung: alle Punkte von <a href="#installationsschritt1">"Die Umgebung aufsetzen"</a> sind erfüllt. Danach kannst du hier weitermachen:
-1. Gehe im Menü des Displays auf "???" und wähle dort "direct???". Das Navigieren am Display ist in der Originalbetriebsanleitung im Kapitel "Einstellungen direkt über das Display vornehmen" erklärt.
+### 5. Einstellen des Moduls (Einschub) der Growbox
+1. Gehe im Menü des Displays auf "Connection???" und wähle dort "direct???". Das Navigieren am Display ist in der Originalbetriebsanleitung im Kapitel "Einstellungen direkt über das Display vornehmen" erklärt.
 2. Gehe im Untermenü des Displays auf "???" und gib die fixe IP des Computers ein.
 3. ???Die Rückmeldung am Display abwarten.???
+4. ???Einstellen des direct Mode.???
+
+### 6. Überprüfen, ob die Verbindung zwischen dem Modul und dem MQTT-Broker aktiv ist
+Dieser Schritt ist nicht zwingend notwendig, wird aber stark empfohlen. Ohne der funktionierenden Verbindung via MQTT zwischen dem Modul und dem MQTT-Broker funktionieren alle weitern Schritte nicht.\
+Mit dem Programm [MQTT-Explorer](https://mqtt-explorer.com/) kann die Verbindung einfach getestet werden. Dazu das Programm am Steuerungscomputer downloaden, installieren und öffnen. Dort folgende Werte einstellen (???Screenshot):
+   * Name: frei wählbar
+   * Validate Certificate: ein
+   * encryption (tls): aus
+   * protocol: mqtt://
+   * host: localhost
+   * port: 1883
+   * username: leer
+   * password: leer
+Dann auf `connect` klicken.\
+Nun sollten jede Sekunde die aktuellen Werte, die über MQTT vom Modul übertragen werden, im MQTT-Broker aufscheinen. Das Topic ist `/devices/plantalytix/status/sensors`.
+
+### 7. InfluxDB einstellen
+1. In einem Browser am Steuerungcomputer zur Adresse [http://localhost:8086](http://localhost:8086) gehen.
+2. Dann öffnet sich der Login-Screen (???Screenshot) von InfluxDB. Dort mit folgenden Zugangsdaten einloggen:
+   * user: `my_influxdb_admin`
+   * password: `my_influxdb_password`
+3. ???In InfluxDB die ID des Buckets `my_bucket` kopieren und extern notieren/speichern. (???Screenshot)
+
+### 8. Node-RED einstellen und Flow starten
+1. In Node-RED müssen noch notwendige Packages installiert werden Dazu im Terminal folgendes eingeben:
+   * `docker exec -it plantalytix-nodered /bin/bash`
+   * `	cd /data`
+   * `	npm install node-red-contrib-hysteresis node-red-contrib-influxdb node-red-node-pidcontrol` (etwaige "notices" können ignoriert werden)
+   * `exit`
+   * `docker stop plantalytix-nodered`
+   * `	docker start plantalytix-nodered`
+2. In einem Browser am Steuerungcomputer zur Adresse [http://localhost:1880](http://localhost:1880) gehen. Es können folgende Fehlermeldungen aufscheinen:
+   * `Credentials could not be decrypted. The flow credential file is encrypted, but the project's encryption key is missing or invalid. The flow credential file will be reset on the next deployment. Any existing flow credentials will be cleared.`
+   * `HttpError: unauthorized access`
+3. Ein Token im influxdb-node-server muss noch richtig gesetzt werden. Dazu
+   1. Im Flow auf einen `influxdb-out`-node doppelklicken (??? Screenshot).
+   2. Den influxdb-Server editieren (???Screenshot).
+   3. Unter "Token" folgendes eingeben: `my_token`
+   4. Die Einstellungen vom `influxdb-out`-node schließen
+4. Den Flow starten mit `deploy` (???Screenshot)
+5. Achtung: folgende Parameter sind nun gesetzt:
+   * ???
+
+### 9. ???Zwischenschritt: checken, ob Daten in influxdb gespeichert werden
+
+### 10. Grafana
+
+
+
+
+
 
 
 
