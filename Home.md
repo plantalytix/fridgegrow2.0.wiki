@@ -105,7 +105,8 @@ sowie das Docker-Netzwerk
    * plantalytix_default.\
 
 Im Terminal sieht dies nach erfolgreichem Starten typischerweise so aus:
-[[/images/dockerContainersUp.png]]
+[[/images/dockerContainersUp.png]]\
+
 3. Falls ein Service nicht erfolgreich startet, dann muss dies behoben werden, bevor die weiteren Installationsschritte ausgeführt werden. Dazu bitte das Internet zu Docker befragen. Der Befehl 'docker compose logs -f` ist auch hilfreich. Dieser Befehl zeigt alle Log-Einträge der Services an.
 
 ### 5. Einstellen des Moduls (Einschub) der Growbox
