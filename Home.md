@@ -100,9 +100,9 @@ Folgendes muss für den "direct"-workmode vorhanden sein. __Nur wenn die folgend
    * plantalytix-mosquitto
    * plantalytix-influxdb
    * plantalytix-nodered
-   * plantalytix-grafana
+   * plantalytix-grafana\
 sowie das Docker-Netzwerk
-   * plantalytix_default.
+   * plantalytix_default.\
 Im Terminal sieht dies nach erfolgreichem Starten typischerweise so aus:
 [[/images/dockerContainersUp.png]]
 3. Falls ein Service nicht erfolgreich startet, dann muss dies behoben werden, bevor die weiteren Installationsschritte ausgeführt werden. Dazu bitte das Internet zu Docker befragen. Der Befehl 'docker compose logs -f` ist auch hilfreich. Dieser Befehl zeigt alle Log-Einträge der Services an.
@@ -123,7 +123,7 @@ Mit dem Programm [MQTT-Explorer](https://mqtt-explorer.com/) kann die Verbindung
    * host: localhost
    * port: 1883
    * username: leer
-   * password: leer
+   * password: leer\
 Dann auf `connect` klicken.\
 Nun sollten jede Sekunde die aktuellen Werte, die über MQTT vom Modul übertragen werden, im MQTT-Broker aufscheinen. Das Topic ist `/devices/plantalytix/status/sensors`.
 
