@@ -183,7 +183,7 @@ In Beiden fällen stehen alle vom Gerät erfassten Messwerte, sowie der aktuelle
 
 Die Konfiguration des Gerätes erfolgt als JSON-String über MQTT an den Endpoint ```/devices/<device-id>/configuration```
 
-Die möglichen Einstellungen sind er [Konfigurations Dokumentation](config.md) zu entnehmen, genauere Erklährungen der einzelnen Parameter finden sich im Benutzerhandbuch.
+Die möglichen Einstellungen sind er [Konfigurations Dokumentation](config) zu entnehmen, genauere Erklährungen der einzelnen Parameter finden sich im Benutzerhandbuch.
 
 ### Direktsteuerung via MQTT
 Die interne Regelung des Gerätes kann deaktiviert werden um sämtliche Ausgänge direkt via MQTT zu steuern. Dazu muss der Parameter ```"mqttcontrol"``` im JSON der Konfiguration auf den wert ```true``` gesetzt werden. Alle anderen Einstellungen werden in diesem Modus ignoriert, die Steuerung der Ausgänge erfolgt dann über MQTT Endpoints.
@@ -192,7 +192,7 @@ Es genügt in diesem Fall ein JSON Objekt mit dem Inhalt ``` { "mqttcontrol": tr
 
 Aus Sicherheitsgründen muss dies mindestens alle 60 Sekunden erfolgen. Nach 60 Sekungen ohne MQTT Nachricht mit diesem Modus setzt sich das Gerät automatisch auf die zuletzt verwendeten Einstellungen zurück.
 
-Die MQTT Endpoints der jeweiligen Geräte sind in der [MQTT Dokumentation](mqtt.md) zu finden.
+Die MQTT Endpoints der jeweiligen Geräte sind in der [MQTT Dokumentation](mqtt) zu finden.
 
 ### Parameter in Node-RED
 ### Darstellung der Daten in Grafana
