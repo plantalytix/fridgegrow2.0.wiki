@@ -173,62 +173,27 @@ Nun sollten jede Sekunde die aktuellen Werte, die über MQTT vom Modul übertrag
 
 ## Kurzanleitung der Steuerung (Artikel ist noch in Bearbeitung)
 
-### Einstellung der Konfiguration
+Alle unsere Geräte können mit ihrer internen Regelung verdendet werden, das Gerät arbeitet dann wie im normalen Betrieb, die Konfiguration erfolgt aber über den lokalen MQTT Server.
 
-Die Konfiguration des Gerätes wird erfolgt als JSON-String über MQTT an den Endpoint ```/devices/<device-id>/configuration```
-#### Beispielkonfiguration
-```yaml
-{
-  "workmode": "full",
+Alternativ kann jedes Gerät in einen Direktsteuermodus versetzt werden. Die interne Regelung ist dann inaktiv, sämtliche Ausgänge des Geräts werden direkt über MQTT gesteuert. Mit der Direktregelung können alternative Anwendungen realisiert werden.
 
-  "daynight": {
-    "day": 21600,
-    "night": 79200
-  },
+In Beiden fällen stehen alle vom Gerät erfassten Messwerte, sowie der aktuelle Zustand alles Ausgänge als MQTT Endpoint zu Verfügung.
 
-  "co2": {
-    "target": 300
-  },
+### Interne Regelung
 
-  "day": {
-    "temperature": 25.0,
-    "humidity": 60.0
-  },
+Die Konfiguration des Gerätes erfolgt als JSON-String über MQTT an den Endpoint ```/devices/<device-id>/configuration```
 
-  "night": {
-    "temperature": 25.0,
-    "humidity": 60.0
-  },
+Die möglichen Einstellungen sind er [Konfigurations Dokumentation](config.md) zu entnehmen, genauere Erklährungen der einzelnen Parameter finden sich im Benutzerhandbuch.
 
-  "lights": {
-    "sunrise": 15.0,
-    "sunset": 15.0,
-    "limit": 100.0
-  },
+### Direktsteuerung via MQTT
+Die interne Regelung des Gerätes kann deaktiviert werden um sämtliche Ausgänge direkt via MQTT zu steuern. Dazu muss der Parameter ```"mqttcontrol"``` im JSON der Konfiguration auf den wert ```true``` gesetzt werden. Alle anderen Einstellungen werden in diesem Modus ignoriert, die Steuerung der Ausgänge erfolgt dann über MQTT Endpoints.
 
-  "fans": {
-    "external": 100.0,
-    "internal": 100.0
-  }
-}
-```
-#### Parameterbeschreibung
-| Parameter | Beschreibung |
-| --- | --- |
-| workmode | **Arbeitsmodus des Geräts** <br/> Mögliche Optionen: "off", "direct", "full", "small", "temp", "dry", "breed" <br/> "off": Alle Ausgänge sind ausgeschaltet <br/> "direct": Direkte Steuerung via MQTT, siehe unten <br/> "full": "Großer Pflanzen Modus", siehe Betriebsanleitung <br/> "small": "Kleiner Pflanzen Modus", siehe Betriebsanleitung <br/> "temp": "Keimmodus", siehe Betriebsanleitung <br/> "breed": "Gewächshausmodus", siehe Betriebsanleitung <br/>       "dry": "Trocknungsmodus", siehe Betriebsanleitung |
-| daynight | **Tag/Nacht Zyklus**<br/> Begin und Ende der Beleuchtungsphase, Angabe in Sekunden seit Mitternacht UTC |
-| co2 | **CO2 Steuerung**<br/> Zielwert für die CO2 Steuerung in PPM |
-| day | **Klimaregelung Tag**<br/> Zielwerte für die Klimaregelung wärend der Beleuchtungsphase °C und % RLF |
-| night | **Klimaregelung Nacht**<br/> Zielwerte für die Klimaregelung ausserhalb der Beleuchtungsphase °C und % RLF |
-| lights | **Lichtsteuerung** <br/> sunrise und sunset steuern Sonnenauf- und -untergang, Angabe in Minuten <br/> limit gibt die maximale Lichtleisung an, Angabe in Prozent |
-| fans | **Lüftersteuerung**<br/> Steurung des externen Lüfters (Klemmlüfter) und Minimaldrehzahl der internen Lüfter. Angabe in Prozent |
-
-#### Direktsteuerung via MQTT
-Die interne Regelung des Gerätes kann deaktiviert werden um sämtliche Ausgänge direkt via MQTT zu steuern. Dazu muss der Parameter "workmode" im JSON der Konfiguration auf den wert "direct" gesetzt werden. Alle anderen Einstellungen werden in diesem Modus deaktiviert, die Steuerung der Ausgänge erfolgt dann über die unten beschriebenen MQTT Endpoints.
-
-Es genügt in diesem Fall ein JSON Objekt mit dem Inhalt ``` { "workmode": "direkt" } ``` an den Endpoint zu schicken.
+Es genügt in diesem Fall ein JSON Objekt mit dem Inhalt ``` { "mqttcontrol": true } ``` an den Endpoint zu schicken.
 
 Aus Sicherheitsgründen muss dies mindestens alle 60 Sekunden erfolgen. Nach 60 Sekungen ohne MQTT Nachricht mit diesem Modus setzt sich das Gerät automatisch auf die zuletzt verwendeten Einstellungen zurück.
+
+Die MQTT Endpoints der jeweiligen Geräte sind in der [MQTT Dokumentation](mqtt.md) zu finden.
+
 ### Parameter in Node-RED
 ### Darstellung der Daten in Grafana
 
