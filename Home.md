@@ -209,6 +209,8 @@ Nun sollten jede Sekunde die aktuellen Werte, die über MQTT vom Modul übertrag
    2. Dort auf `Add data source` klicken
    3. Aus der Liste `Time series databases`: `InfluxDB` auswählen
    4. Dort in den `influxdb`-`Settings` folgendes eingeben:
+
+| Feld | Wert | Beschreibung |
 |     :---:      |     :---:      |     :---:      |
 | Name | frei wählbar, z.B. `influxdb` |  |
 | Query language | `InfluxQL` |  |
@@ -225,6 +227,7 @@ Nun sollten jede Sekunde die aktuellen Werte, die über MQTT vom Modul übertrag
 | InfluxDB Details: HTTP Method| `POST` |  |
 | InfluxDB Details: Min time interval | `1s` |  |
 | InfluxDB Details: Max series | Voreinstellung lassen (1000) |  |
+
    5. Auf `Save & test` klicken
    6. Es sollten die Meldungen `???` kommen.
 
