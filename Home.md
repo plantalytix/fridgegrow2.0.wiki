@@ -1,15 +1,15 @@
 [[/images/plantalytix_logo.png]]
 
-* <a href="#was">Was ist Plantalytix und Fridge Grow 2.0?</a>
-* <a href="#zweck">Für was ist das github-Repository `fridgegrow2.0` von Plantalytix?</a>
-* <a href="#inhalt">Was beinhaltet das Repository?</a>
-* <a href="#ideen">Welche Möglichkeiten ergeben sich durch eine eigene Steuerung des Fridge Grow 2.0?</a>
-* <a href="#hardware">Was ist für den Betrieb notwendig?</a>
+1. <a href="#was">Was ist Plantalytix und Fridge Grow 2.0?</a>
+2. <a href="#zweck">Für was ist das github-Repository `fridgegrow2.0` von Plantalytix?</a>
+3. <a href="#inhalt">Was beinhaltet das Repository?</a>
+4. <a href="#ideen">Welche Möglichkeiten ergeben sich durch eine eigene Steuerung des Fridge Grow 2.0?</a>
+5. <a href="#hardware">Was ist für den Betrieb notwendig?</a>
 
 Details zur Umsetzung:
 
-* <a href="#installationsanleitung">Schritt-für-Schritt Installationsanleitung</a>
-* <a href="#kurzanleitung">Kurzanleitung der Steuerung</a>
+6. <a href="#installationsanleitung">Schritt-für-Schritt Installationsanleitung</a>
+7. <a href="#kurzanleitung">Kurzanleitung der Steuerung</a>
 
 ---
 
@@ -74,7 +74,7 @@ Individuelle Steuerungen ermöglichen es, Fridge Grow 2.0 für Anwendungen absei
 
 <a name="installationsanleitung" />
 
-## Schritt-für-Schritt Installationsanleitung
+# Schritt-für-Schritt Installationsanleitung
 Diese Anleitung ist gültig für einen Steuerungscomputer, der mit Ubuntu oder einer anderen Linux-Distribution (z.B. Raspberry Pi OS) läuft. Für andere Betriebssysteme müssen die Schritte entsprechend angepasst werden. In Links auf externe Anleitungen dort bitte immer die Anleitung für das entsprechende Betriebssystem verwenden.\
 Die Inbetriebnahme und die Bedienung des Moduls der Growbox sind ausführlich in der Originalbetriebsanleitung von Fridge Grow 2.0 beschrieben. Es wird daher auf diese Betriebsanleitung verwiesen. Downloade sie bitte und mache dich damit vertraut. Finden kannst du sie im [Infohub](https://www.plantalytix.com/infohub/) von plantalytix unter "Download" oder im direkten Link [hier](https://www.plantalytix.com/?jet_download=606673f4f8d551bdc11256d842a258e905341743).
 
@@ -92,6 +92,7 @@ Die einzelnen Installationsschritte:
 10. <a href="#installationsschritt10">Grafana einrichten und Daten darstellen</a>
 
 <a name="installationsschritt01" />
+
 
 ## 1. Die Umgebung aufsetzen
 Folgendes muss für den "direct"-workmode vorhanden sein. __Nur wenn die folgenden vier Punkte erfüllt sind, ist der Betrieb im "direct"-workmode möglich!__
@@ -147,14 +148,17 @@ Im Terminal sieht dies nach erfolgreichem Starten typischerweise so aus:
 ## 6. Überprüfen, ob die Verbindung zwischen dem Modul und dem MQTT-Broker aktiv ist
 Dieser Schritt ist nicht zwingend notwendig, wird aber stark empfohlen. Ohne der funktionierenden Verbindung via MQTT zwischen dem Modul und dem MQTT-Broker funktionieren alle weitern Schritte nicht.\
 Mit dem Programm [MQTT-Explorer](https://mqtt-explorer.com/) kann die Verbindung einfach getestet werden. Dazu das Programm am Steuerungscomputer downloaden, installieren und öffnen. Dort folgende Werte einstellen (???Screenshot):
-   * Name: frei wählbar
-   * Validate Certificate: ein
-   * encryption (tls): aus
-   * protocol: mqtt://
-   * host: localhost
-   * port: 1883
-   * username: leer
-   * password: leer
+   
+| Feld | Wert |
+| :--- | :--- |
+| Name | frei wählbar, z.B. `plantalytix-mqtt-test` |
+| Validate Certificate | aktivieren |
+| encryption (tls) | deaktivieren |
+| protocol | `mqtt://` |
+| host | `localhost` |
+| port | `1883` |
+| username | leer lassen |
+| password | leer lassen |
 
 Dann auf `connect` klicken.\
 Nun sollten jede Sekunde die aktuellen Werte, die über MQTT vom Modul übertragen werden, im MQTT-Broker aufscheinen. Das Topic ist `/devices/plantalytix/status/sensors`.
@@ -187,10 +191,10 @@ Nun sollten jede Sekunde die aktuellen Werte, die über MQTT vom Modul übertrag
    3. Unter "Token" folgendes eingeben: `my_token`
    4. Die Einstellungen vom `influxdb-out`-node schließen
 4. Den Flow starten:
-   1. Achtung, wenn der Flow gestartet wird, sind standardmäßig folgende Werte gesetzt. Diese Werte sind als ``Global Environment Variables` unter den Settings in Node-RED gesetzt und hier zu finden: (???Screenshot).
+   1. Achtung, wenn der Flow gestartet wird, sind standardmäßig folgende Werte gesetzt. Diese Werte sind als `Global Environment Variables` unter den Settings in Node-RED gesetzt und hier zu finden: (???Screenshot).
    
 | Name der Variable | default-Wert | Beschreibung |
-| :---:      |     :---:|     :---:      |
+| :--- | ---:| :---: |
 | FAN_EXTERNAL_SETPOINT | 1 | ??? |
 | TEMPERATURE_SETPOINT | 19 | ??? |
 | LIGHT_RANGETEMPERATURE_LOW | 20 | ??? |
@@ -230,7 +234,7 @@ Nun sollten jede Sekunde die aktuellen Werte, die über MQTT vom Modul übertrag
    4. Dort in den `influxdb`-`Settings` folgendes eingeben:
 
 | Feld | Wert | Beschreibung |
-| :---:      | :---:     |     :---:      |
+| :--- | :--- | :---: |
 | Name | frei wählbar, z.B. `influxdb` |  |
 | Query language | `InfluxQL` |  |
 | HTTP: URL | `http://plantalytix-influxdb:8086` |  |
@@ -255,7 +259,6 @@ Nun sollten jede Sekunde die aktuellen Werte, die über MQTT vom Modul übertrag
 <a name="kurzanleitung" />
 
 # Kurzanleitung der Steuerung
-## Kurzanleitung der Steuerung
 
 Alle unsere Geräte können mit ihrer internen Regelung verwendet werden, das Gerät arbeitet dann wie im normalen Betrieb, die Konfiguration erfolgt aber über den lokalen MQTT Server.
 
