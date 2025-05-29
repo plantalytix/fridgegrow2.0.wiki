@@ -107,7 +107,7 @@ sowie das Docker-Netzwerk
 Im Terminal sieht dies nach erfolgreichem Starten typischerweise so aus:
 [[/images/dockerContainersUp.png]]
 
-3. Falls ein Service nicht erfolgreich startet, dann muss dies behoben werden, bevor die weiteren Installationsschritte ausgeführt werden. Dazu bitte das Internet zu Docker befragen. Der Befehl 'docker compose logs -f` ist auch hilfreich. Dieser Befehl zeigt alle Log-Einträge der Services an.
+3. Falls ein Service nicht erfolgreich startet, dann muss dies behoben werden, bevor die weiteren Installationsschritte ausgeführt werden. Dazu bitte das Internet zu Docker befragen. Der Befehl `docker compose logs -f` ist auch hilfreich. Dieser Befehl zeigt alle Log-Einträge der Services an.
 
 ### 5. Einstellen des Moduls (Einschub) der Growbox
 1. Gehe im Menü des Displays auf "Connection???" und wähle dort "direct???". Das Navigieren am Display ist in der Originalbetriebsanleitung im Kapitel "Einstellungen direkt über das Display vornehmen" erklärt.
@@ -153,11 +153,29 @@ Nun sollten jede Sekunde die aktuellen Werte, die über MQTT vom Modul übertrag
    2. Den influxdb-Server editieren (???Screenshot).
    3. Unter "Token" folgendes eingeben: `my_token`
    4. Die Einstellungen vom `influxdb-out`-node schließen
-4. Den Flow starten mit `deploy` (???Screenshot)
-5. Achtung: folgende Parameter sind nun gesetzt:
-   * ???
+4. Den Flow starten:
+   1. Achtung, wenn der Flow gestartet wird, sind standardmäßig folgende Werte gesetzt. Diese Werte sind als ``Global Environment Variables` unter den Settings in Node-RED gesetzt und hier zu finden: (???Screenshot).
+   
+| Name der Variable | default-Wert | Beschreibung |
+|     :---:      |     :---:      |     :---:      |
+| FAN_EXTERNAL_SETPOINT | 1 | ??? |
+| TEMPERATURE_SETPOINT | 19 | ??? |
+| LIGHT_RANGETEMPERATURE_LOW | 20 | ??? |
+| LIGHT_RANGETEMPERATURE_HIGH | 21 | ??? |
+| LIGHT_SETPOINT | 0.5 | ??? |
+| HUMIDITY_SETPOINT | 50 | ??? |
+| HUMIDITY_THRESHOLD_LOW | 45 | ??? |
+| HUMIDITY_THRESHOLD_HIGH | 55 | ??? |
+| CO2_SETPOINT | 6000 | ??? |
+| CO2_INJECT_DELAY | 120000 | ??? |
+| CO2_INJECT_DURATION | 500 | ??? |
+| LIGHT_SUNRISE | 08:00 | ??? |
+| LIGHT_SUNSET | 22:00 | ??? |
 
-### 9. ???Zwischenschritt: checken, ob Daten in influxdb gespeichert werden
+   2. Den flow mit `deploy` (???Screenshot) starten.
+
+
+### 9. Überprüfen, ob Daten in influxdb ankommen und gespeichert werden
 
 ### 10. Grafana
 
