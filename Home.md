@@ -1,16 +1,17 @@
 [[/images/plantalytix_logo.png]]
 
-1. <a href="#was">Was ist Plantalytix und Fridge Grow 2.0?</a>
-2. <a href="#zweck">Für was ist das github-Repository `fridgegrow2.0` von Plantalytix?</a>
-3. <a href="#inhalt">Was beinhaltet das Repository?</a>
-4. <a href="#ideen">Welche Möglichkeiten ergeben sich durch eine eigene Steuerung des Fridge Grow 2.0?</a>
-5. <a href="#hardware">Was ist für den Betrieb notwendig?</a>
+* <a href="#was">Was ist Plantalytix und Fridge Grow 2.0?</a>
+* <a href="#zweck">Für was ist das github-Repository `fridgegrow2.0` von Plantalytix?</a>
+* <a href="#inhalt">Was beinhaltet das Repository?</a>
+* <a href="#ideen">Welche Möglichkeiten ergeben sich durch eine eigene Steuerung des Fridge Grow 2.0?</a>
+* <a href="#hardware">Was ist für den Betrieb notwendig?</a>
 
 Details zur Umsetzung:
 
-6. <a href="#installationsanleitung">Schritt-für-Schritt Installationsanleitung</a>
-7. <a href="#kurzanleitung">Kurzanleitung der Steuerung</a>
+* <a href="#installationsanleitung">Schritt-für-Schritt Installationsanleitung</a>
+* <a href="#kurzanleitung">Kurzanleitung der Steuerung</a>
 
+---
 
 <a name="was" />
 
@@ -74,23 +75,25 @@ Individuelle Steuerungen ermöglichen es, Fridge Grow 2.0 für Anwendungen absei
 <a name="installationsanleitung" />
 
 ## Schritt-für-Schritt Installationsanleitung
-Diese Anleitung ist gültig für einen Steuerungscomputer, der mit Ubuntu oder einer anderen Linux-Distribution (z.B. Raspberry Pi OS) läuft. Für andere Betriebssysteme müssen die Schritte entsprechend angepasst werden. Dies ggf. bitte selbst recherchieren. In Links auf externe Anleitungen dort bitte immer die Anleitung für das entsprechende Betriebssystem verwenden.\
-Die Inbetriebnahme und die Bedienung des Moduls der Growbox sind ausführlich in der Originalbetriebsanleitung von Fridge Grow 2.0 beschrieben. Es wird daher oft auf diese Betriebsanleitung verwiesen. Dpwnloade sie bitte und mache dich damit vertraut. Finden kannst du sie im [Infohub](https://www.plantalytix.com/infohub/) von plantalytix unter "Download" oder im direkten Link [hier](https://www.plantalytix.com/?jet_download=606673f4f8d551bdc11256d842a258e905341743).
+Diese Anleitung ist gültig für einen Steuerungscomputer, der mit Ubuntu oder einer anderen Linux-Distribution (z.B. Raspberry Pi OS) läuft. Für andere Betriebssysteme müssen die Schritte entsprechend angepasst werden. In Links auf externe Anleitungen dort bitte immer die Anleitung für das entsprechende Betriebssystem verwenden.\
+Die Inbetriebnahme und die Bedienung des Moduls der Growbox sind ausführlich in der Originalbetriebsanleitung von Fridge Grow 2.0 beschrieben. Es wird daher auf diese Betriebsanleitung verwiesen. Downloade sie bitte und mache dich damit vertraut. Finden kannst du sie im [Infohub](https://www.plantalytix.com/infohub/) von plantalytix unter "Download" oder im direkten Link [hier](https://www.plantalytix.com/?jet_download=606673f4f8d551bdc11256d842a258e905341743).
+
+Die einzelnen Installationsschritte:
 
 1. <a href="#installationsschritt01">Die Umgebung aufsetzen</a>
 2. <a href="#installationsschritt02">Installation von Docker</a>
 3. <a href="#installationsschritt03">Herunterladen des Respositorys</a>
 4. <a href="#installationsschritt04">Starten der Docker-Container</a>
-5. <a href="#installationsschritt05">Einstellen des Moduls (Einschub) der Growbox</a>
+5. <a href="#installationsschritt05">Einstellen des Moduls (Einschubs) der Growbox</a>
 6. <a href="#installationsschritt06">Überprüfen, ob die Verbindung zwischen dem Modul und dem MQTT-Broker aktiv ist</a>
-7. <a href="#installationsschritt07">InfluxDB aufsetzen</a>
+7. <a href="#installationsschritt07">InfluxDB einstellen</a>
 8. <a href="#installationsschritt08">Node-RED einrichten und Flow starten</a>
 9. <a href="#installationsschritt09">Überprüfen, ob Daten in influxdb ankommen und gespeichert werden</a>
 10. <a href="#installationsschritt10">Grafana einrichten und Daten darstellen</a>
 
 <a name="installationsschritt01" />
 
-### 1. Die Umgebung aufsetzen
+## 1. Die Umgebung aufsetzen
 Folgendes muss für den "direct"-workmode vorhanden sein. __Nur wenn die folgenden vier Punkte erfüllt sind, ist der Betrieb im "direct"-workmode möglich!__
 1. Einen Steuerungscomputer, der während des Betriebs immer laufen muss (PC, Server, Mini-PC oder Ähnliches).
 2. Ein Betriebssystem, welches up-to-date ist. Idealerweise linux-basierend, z.B. Ubuntu.
@@ -100,21 +103,21 @@ Folgendes muss für den "direct"-workmode vorhanden sein. __Nur wenn die folgend
 
 <a name="installationsschritt02" />
 
-### 2. Installation von Docker
+## 2. Installation von Docker
 1. Auf [dieser Seite](https://docs.docker.com/engine/install/) findest du die Links zu den Installationsanleitungen für die `Docker Engine` (für Linux-basierte Systeme wie z.B. Ubuntu und Raspberry Pi OS) und `Docker Desktop` (für macOS und Windows). Folge dem Link für das Betriebssystem deines Computers und installiere Docker wie dort beschrieben. Beachte die dort beschriebenen Systemvoraussetzungen.
 2. Vergewissere dich, dass Docker erfolgreich installiert wurde, z.B. mit dem `hello-world` Docker Image. Die Anleitung dazu ist üblicherweise in der Docker-Installationsanleitung am Schluss zu finden.
 3. Nach der Installation müssen Einstellungen gesetzt werden, damit Docker und die nötigen Container verlässlich laufen. Dies hat mit User-Rechten in den Betriebssystemen zu tun. Für Linux-basierte Betriebssysteme ist der Schritt ["Manage Docker as a non-root user"](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) notwendig. Für andere Systeme ist dieser Schritt in der jeweiligen Installationsanleitung zu finden.
 
 <a name="installationsschritt03" />
 
-### 3. Herunterladen des Respositorys
+## 3. Herunterladen des Respositorys
 1. Lade folgende zip-Datei auf deinen Computer: https://github.com/plantalytix/fridgegrow2.0/archive/refs/heads/main.zip
 2. Entpacke den darin enthaltenen Ordner `fridgegrow2.0-main` an den oben ausgewählten Speicherplatz, wo auch nicht-root Benutzer volle Zugriffsrechte haben. In Ubuntu bietet sich das eigene Home-Verzeichnis (`~/`) an.
 3. Vergewissere dich nochmals, dass nicht-root Benutzer volle Zugriffsrechte auf den gespeicherten Ordner und alle sub-Ordner und darin enthaltene Dateien haben.
 
 <a name="installationsschritt04" />
 
-### 4. Starten der Docker-Container
+## 4. Starten der Docker-Container
 1. Navigiere in den oben entpackten Ordner und dort in den Unterordner `plantalytix`. Darin findest du die Datei `compose.yaml`. Diese Datei muss mit Docker gestartet werden. In Linux funktioniert das so:
    * Öffne ein Terminal und navigiere in den Ordner, in dem die Datei `compose.yaml` liegt.
    * Führe folgenden Befehl aus: `docker compose up -d`
@@ -133,7 +136,7 @@ Im Terminal sieht dies nach erfolgreichem Starten typischerweise so aus:
 
 <a name="installationsschritt05" />
 
-### 5. Einstellen des Moduls (Einschub) der Growbox
+## 5. Einstellen des Moduls (Einschub) der Growbox
 1. Gehe im Menü des Displays auf "Connection???" und wähle dort "direct???". Das Navigieren am Display ist in der Originalbetriebsanleitung im Kapitel "Einstellungen direkt über das Display vornehmen" erklärt.
 2. Gehe im Untermenü des Displays auf "???" und gib die fixe IP des Computers ein.
 3. ???Die Rückmeldung am Display abwarten.???
@@ -141,7 +144,7 @@ Im Terminal sieht dies nach erfolgreichem Starten typischerweise so aus:
 
 <a name="installationsschritt06" />
 
-### 6. Überprüfen, ob die Verbindung zwischen dem Modul und dem MQTT-Broker aktiv ist
+## 6. Überprüfen, ob die Verbindung zwischen dem Modul und dem MQTT-Broker aktiv ist
 Dieser Schritt ist nicht zwingend notwendig, wird aber stark empfohlen. Ohne der funktionierenden Verbindung via MQTT zwischen dem Modul und dem MQTT-Broker funktionieren alle weitern Schritte nicht.\
 Mit dem Programm [MQTT-Explorer](https://mqtt-explorer.com/) kann die Verbindung einfach getestet werden. Dazu das Programm am Steuerungscomputer downloaden, installieren und öffnen. Dort folgende Werte einstellen (???Screenshot):
    * Name: frei wählbar
@@ -158,7 +161,7 @@ Nun sollten jede Sekunde die aktuellen Werte, die über MQTT vom Modul übertrag
 
 <a name="installationsschritt07" />
 
-### 7. InfluxDB einstellen
+## 7. InfluxDB einstellen
 1. In einem Browser am Steuerungcomputer zur Adresse [http://localhost:8086](http://localhost:8086) gehen.
 2. Dann öffnet sich der Login-Screen (???Screenshot) von InfluxDB. Dort mit folgenden Zugangsdaten einloggen:
    * user: `my_influxdb_admin`
@@ -167,7 +170,7 @@ Nun sollten jede Sekunde die aktuellen Werte, die über MQTT vom Modul übertrag
 
 <a name="installationsschritt08" />
 
-### 8. Node-RED einrichten und Flow starten
+## 8. Node-RED einrichten und Flow starten
 1. In Node-RED müssen noch notwendige Packages installiert werden. Dazu im Terminal folgendes eingeben:
    * `docker exec -it plantalytix-nodered /bin/bash`
    * `	cd /data`
@@ -207,7 +210,7 @@ Nun sollten jede Sekunde die aktuellen Werte, die über MQTT vom Modul übertrag
 
 <a name="installationsschritt09" />
 
-### 9. Überprüfen, ob Daten in influxdb ankommen und gespeichert werden
+## 9. Überprüfen, ob Daten in influxdb ankommen und gespeichert werden
 1. In influxdb einloggen, wie <a href="#installationsschritt07">oben</a> beschrieben.
 2. Links auf `data explorer` klicken (Screenshot?). Der `data explorer` sollte sich öffnen (Screenshot?).
 3. Im `data explorer` unten Daten auswählen und darstellen lassen:
@@ -215,7 +218,7 @@ Nun sollten jede Sekunde die aktuellen Werte, die über MQTT vom Modul übertrag
 
 <a name="installationsschritt10" />
 
-### 10. Grafana einrichten und Daten darstellen
+## 10. Grafana einrichten und Daten darstellen
 1. In einem Browser am Steuerungcomputer zur Adresse [http://localhost:3000](http://localhost:3000) gehen.
 2. Dann öffnet sich der Login-Screen (???Screenshot) von Grafana. Dort mit folgenden Zugangsdaten einloggen:
    * user: `my_grafana_admin`
@@ -247,25 +250,26 @@ Nun sollten jede Sekunde die aktuellen Werte, die über MQTT vom Modul übertrag
    5. Auf `Save & test` klicken
    6. Es sollten die Meldungen `???` kommen.
 
-
+---
 
 <a name="kurzanleitung" />
 
-## Kurzanleitung der Steuerung (Artikel ist noch in Bearbeitung)
+# Kurzanleitung der Steuerung
+## Kurzanleitung der Steuerung
 
-Alle unsere Gerät¨e können mit ihrer internen Regelung verwendet werden, das Gerät arbeitet dann wie im normalen Betrieb, die Konfiguration erfolgt aber über den lokalen MQTT Server.
+Alle unsere Geräte können mit ihrer internen Regelung verwendet werden, das Gerät arbeitet dann wie im normalen Betrieb, die Konfiguration erfolgt aber über den lokalen MQTT Server.
 
 Alternativ kann jedes Gerät in einen Direktsteuermodus versetzt werden. Die interne Regelung ist dann inaktiv, sämtliche Ausgänge des Geräts werden direkt über MQTT gesteuert. Mit der Direktregelung können alternative Anwendungen realisiert werden.
 
 In Beiden fällen stehen alle vom Gerät erfassten Messwerte, sowie der aktuelle Zustand alles Ausgänge als MQTT Endpoint zu Verfügung.
 
-### Interne Regelung
+## Interne Regelung
 
 Die Konfiguration des Gerätes erfolgt als JSON-String über MQTT an den Endpoint ```/devices/<device-id>/configuration```
 
 Die möglichen Einstellungen sind er [Konfigurations Dokumentation](config) zu entnehmen, genauere Erklährungen der einzelnen Parameter finden sich im Benutzerhandbuch.
 
-### Direktsteuerung via MQTT
+## Direktsteuerung via MQTT
 Die interne Regelung des Gerätes kann deaktiviert werden um sämtliche Ausgänge direkt via MQTT zu steuern. Dazu muss der Parameter ```"mqttcontrol"``` im JSON der Konfiguration auf den wert ```true``` gesetzt werden. Alle anderen Einstellungen werden in diesem Modus ignoriert, die Steuerung der Ausgänge erfolgt dann über MQTT Endpoints.
 
 Es genügt in diesem Fall ein JSON Objekt mit dem Inhalt ``` { "mqttcontrol": true } ``` an den Endpoint zu schicken.
@@ -273,7 +277,3 @@ Es genügt in diesem Fall ein JSON Objekt mit dem Inhalt ``` { "mqttcontrol": tr
 Aus Sicherheitsgründen muss dies mindestens alle 60 Sekunden erfolgen. Nach 60 Sekungen ohne MQTT Nachricht mit diesem Modus setzt sich das Gerät automatisch auf die zuletzt verwendeten Einstellungen zurück.
 
 Die MQTT Endpoints der jeweiligen Geräte sind in der [MQTT Dokumentation](mqtt) zu finden.
-
-### Parameter in Node-RED
-### Darstellung der Daten in Grafana
-
