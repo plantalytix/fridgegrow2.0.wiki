@@ -1,19 +1,22 @@
 [[/images/plantalytix_logo.png]]
 
 1. <a href="#was">Was ist Plantalytix und Fridge Grow 2.0?</a>
-1. <a href="#zweck">Für was ist das github-Repository `fridgegrow2.0` von Plantalytix?</a>
-1. <a href="#inhalt">Was beinhaltet das Repository?</a>
-1. <a href="#ideen">Welche Möglichkeiten ergeben sich durch eine eigene Steuerung des Fridge Grow 2.0?</a>
-1. <a href="#hardware">Was ist für den Betrieb notwendig?</a>
-1. <a href="#installationsanleitung">Schritt-für-Schritt Installationsanleitung</a>
-1. <a href="#kurzanleitung">Kurzanleitung der Steuerung</a>
+2. <a href="#zweck">Für was ist das github-Repository `fridgegrow2.0` von Plantalytix?</a>
+3. <a href="#inhalt">Was beinhaltet das Repository?</a>
+4. <a href="#ideen">Welche Möglichkeiten ergeben sich durch eine eigene Steuerung des Fridge Grow 2.0?</a>
+5. <a href="#hardware">Was ist für den Betrieb notwendig?</a>
+
+Details zur Umsetzung:
+
+6. <a href="#installationsanleitung">Schritt-für-Schritt Installationsanleitung</a>
+7. <a href="#kurzanleitung">Kurzanleitung der Steuerung</a>
 
 
 <a name="was" />
 
-## Was ist Plantalytix und Fridge Grow 2.0?
+## Was sind Plantalytix und Fridge Grow 2.0?
 
-Plantalytix bietet smarte Grow-Lösungen für deinen Home Grow. Fridge Grow 2.0 ist die vollautomatische Growbox von Plantalytix. Auf folgenden Seiten findest du mehr Infos und den Shop, wo du das Growbox-Komplettset bestellen kannst.
+Plantalytix bietet smarte Grow-Lösungen für deinen Home Grow. Fridge Grow 2.0 ist die vollautomatische Growbox von Plantalytix. Auf folgenden Seiten findest du mehr Infos und den [Shop](https://shop.plantalytix.com), wo du das Growbox-Komplettset bestellen kannst.
 
 * [Plantalytix Homepage](https://www.plantalytix.com/)
 * [Growbox &ldquo;Fridge Grow 2.0&rdquo; erklärt](https://www.plantalytix.com/growbox-komplettset/)
@@ -27,13 +30,13 @@ Das Repository bietet erfahrenen und technisch versierten AnwenderInnen der Grow
 
 Für den regulären Gebrauch der Growbox ist dieses Repository nicht geeignet. Dafür wird die Verwendung der vollautomatischen Klimaprogramme von &ldquo;Fridge Grow 2.0&rdquo; empfohlen.
 
-Plantalytix bietet für dieses Repository und den Betrieb der Growbox im Arbeitsmodus (workmode) "direct" __KEINEN SUPPORT__.
+Plantalytix bietet für dieses Repository und den Betrieb der Growbox im Arbeitsmodus `direct`(???) __KEINEN SUPPORT__.
 
 <a name="inhalt" />
 
 ## Was beinhaltet das Repository?
 
-Das Repository beinhaltet die notwendigen Konfigurationsdateien für eine externe Steuerung der Growbox &ldquo;Fridge Grow 2.0&rdquo;. Es handelt sich um ein Mimimalbeispiel, von dem ausgehend eigene externe Steuerungen (&ldquo;Klimaprogramme&rdquo;, &ldquo;workmodes&rdquo; oder &ldquo;Arbeitsmodi&rdquo;) programmiert werden können. Die Steuerung wird mit Docker-Containern von folgenden Anwendungen realisiert:
+Das Repository beinhaltet die notwendigen Konfigurationsdateien für eine externe Steuerung der Growbox &ldquo;Fridge Grow 2.0&rdquo;, sowie die Anleitung dazu in diesem Wiki (siehe unten). Es handelt sich um ein Mimimalbeispiel, von dem ausgehend eigene Steuerungen (genannt Klimaprogramm, Klimamodus, Arbeitsmodus, control mode oder work mode) programmiert werden können. Die Steuerung wird mit Docker-Containern von folgenden Softwareanwendungen realisiert:
 * Eclipse Mosquitto (ein MQTT-Broker)
 * InfluxDB (ein Datenbankmanagementsystem)
 * Node-RED (ein grafisches Programmierwerkzeug)
@@ -45,7 +48,7 @@ Durch den Einsatz von Docker-Containern ist der Betrieb in jedem modernen Betrie
 
 ## Welche Möglichkeiten ergeben sich durch eine individuelle Steuerung des Fridge Grow 2.0?
 
-Individuelle Steuerungen ermöglichen es, &ldquo;Fridge Grow 2.0&rdquo; für Anwendungen abseits der voreingestellten und automatischen Klimaprogamme für Pflanzen zu nutzen. Einige Anwendungsbeispiele von &ldquo;Fridge Grow 2.0&rdquo;:
+Individuelle Steuerungen ermöglichen es, Fridge Grow 2.0 für Anwendungen abseits der voreingestellten und automatischen Klimaprogamme zu nutzen. Einige Anwendungsbeispiele von Fridge Grow 2.0:
 * Thermocycler
 * Klimakammer
 * Kontrollierte Atmosphäre
@@ -59,18 +62,31 @@ Individuelle Steuerungen ermöglichen es, &ldquo;Fridge Grow 2.0&rdquo; für Anw
 
 <a name="hardware" />
 
-## Was ist für den Betrieb technisch notwendig?
+## Was ist für den Betrieb im &ldquo;direct mode&rdquo; technisch notwendig?
 
 * Das Growbox Komplettset &ldquo;Fridge Grow 2.0&rdquo; von Plantalytix ([hier](https://shop.plantalytix.com/https/shopplantalytixcom/Growbox-Komplettset-Fridge-Grow-20) zu bestellen) mit der Firmware-Version ??? oder höher.
-* Einen Steuerungscomputer, der während des Betriebs immer laufen muss (PC, Server, Mini-PC oder Ähnliches). Die genauen Anforderungen sind unten in der <a href="#installationsanleitung">Installationsanleitung</a> zu finden.
+* Einen Steuerungscomputer, der während des Betriebs immer laufen muss (PC, Server, Mini-PC oder Ähnliches). Die genauen Anforderungen sind <a name="installationsschritt01" />unten</a> zu finden.
 * Ein gemeinsames WLAN, mit dem die Growbox und der Computer verbunden sind.
-* Für die Installation eine schnelle Internetverbindung des Computers und ca. 550 MB Datenvolumen.
+* Für die Installation eine schnelle Internetverbindung des Computers und ca. 550 MB??? Datenvolumen.
+
+---
 
 <a name="installationsanleitung" />
 
-## Schritt-für-Schritt Installationsanleitung (Artikel ist noch in Bearbeitung???)
-Diese Anleitung ist gültig für einen Steuerunscomputer, der mit Ubuntu oder einer anderen Linux-Distribution (z.B. Raspberry Pi OS) läuft. Für andere Betriebssysteme müssen die Schritte entsprechend angepasst werden. Dies ist von dem/der AnwenderIn selbst zu recherchieren. In Links auf externe Anleitungen dort bitte immer die Anleitung für das entsprechende Betriebssystem verwenden.\
-Die Inbetriebnahme und die Bedienung des Moduls der Growbox sind ausführlich in der Originalbetriebsanleitung von Fridge Grow 2.0 beschrieben. Es wird daher oft auf diese Betriebsanleitung verwiesen. Lade sie dir daher bitte runter und mache dich damit vertraut. Finden kannst du sie im [Infohub](https://www.plantalytix.com/infohub/) von plantalytix unter "Download" oder im direkten Link [hier](https://www.plantalytix.com/?jet_download=606673f4f8d551bdc11256d842a258e905341743)).
+## Schritt-für-Schritt Installationsanleitung
+Diese Anleitung ist gültig für einen Steuerungscomputer, der mit Ubuntu oder einer anderen Linux-Distribution (z.B. Raspberry Pi OS) läuft. Für andere Betriebssysteme müssen die Schritte entsprechend angepasst werden. Dies ggf. bitte selbst recherchieren. In Links auf externe Anleitungen dort bitte immer die Anleitung für das entsprechende Betriebssystem verwenden.\
+Die Inbetriebnahme und die Bedienung des Moduls der Growbox sind ausführlich in der Originalbetriebsanleitung von Fridge Grow 2.0 beschrieben. Es wird daher oft auf diese Betriebsanleitung verwiesen. Dpwnloade sie bitte und mache dich damit vertraut. Finden kannst du sie im [Infohub](https://www.plantalytix.com/infohub/) von plantalytix unter "Download" oder im direkten Link [hier](https://www.plantalytix.com/?jet_download=606673f4f8d551bdc11256d842a258e905341743).
+
+1. <a href="#installationsschritt01">Die Umgebung aufsetzen</a>
+2. <a href="#installationsschritt02">Installation von Docker</a>
+3. <a href="#installationsschritt03">Herunterladen des Respositorys</a>
+4. <a href="#installationsschritt04">Starten der Docker-Container</a>
+5. <a href="#installationsschritt05">Einstellen des Moduls (Einschub) der Growbox</a>
+6. <a href="#installationsschritt06">Überprüfen, ob die Verbindung zwischen dem Modul und dem MQTT-Broker aktiv ist</a>
+7. <a href="#installationsschritt07">InfluxDB aufsetzen</a>
+8. <a href="#installationsschritt08">Node-RED einrichten und Flow starten</a>
+9. <a href="#installationsschritt09">Überprüfen, ob Daten in influxdb ankommen und gespeichert werden</a>
+10. <a href="#installationsschritt10">Grafana einrichten und Daten darstellen</a>
 
 <a name="installationsschritt01" />
 
@@ -171,7 +187,7 @@ Nun sollten jede Sekunde die aktuellen Werte, die über MQTT vom Modul übertrag
    1. Achtung, wenn der Flow gestartet wird, sind standardmäßig folgende Werte gesetzt. Diese Werte sind als ``Global Environment Variables` unter den Settings in Node-RED gesetzt und hier zu finden: (???Screenshot).
    
 | Name der Variable | default-Wert | Beschreibung |
-|     :---:      |     :---:      |     :---:      |
+| :---:      |     :---:|     :---:      |
 | FAN_EXTERNAL_SETPOINT | 1 | ??? |
 | TEMPERATURE_SETPOINT | 19 | ??? |
 | LIGHT_RANGETEMPERATURE_LOW | 20 | ??? |
@@ -211,7 +227,7 @@ Nun sollten jede Sekunde die aktuellen Werte, die über MQTT vom Modul übertrag
    4. Dort in den `influxdb`-`Settings` folgendes eingeben:
 
 | Feld | Wert | Beschreibung |
-|     :---:      |     :---:      |     :---:      |
+| :---:      | :---:     |     :---:      |
 | Name | frei wählbar, z.B. `influxdb` |  |
 | Query language | `InfluxQL` |  |
 | HTTP: URL | `http://plantalytix-influxdb:8086` |  |
