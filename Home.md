@@ -4,7 +4,7 @@
 2. <a href="#zweck">Für was ist das github-Repository `fridgegrow2.0` von Plantalytix?</a>
 3. <a href="#inhalt">Was beinhaltet das Repository?</a>
 4. <a href="#ideen">Welche Möglichkeiten ergeben sich durch eine eigene Steuerung des Fridge Grow 2.0?</a>
-5. <a href="#hardware">Was ist für den Betrieb notwendig?</a>
+5. <a href="#hardware">Was ist für den Betrieb im &ldquo;direct mode&rdquo; technisch notwendig?</a>
 
 Details zur Umsetzung:
 
@@ -27,17 +27,17 @@ Plantalytix bietet smarte Grow-Lösungen für deinen Home Grow. Fridge Grow 2.0 
 
 ## Für was ist das github-Repository `fridgegrow2.0` von Plantalytix?
 
-Das Repository bietet erfahrenen und technisch versierten AnwenderInnen der Growbox &ldquo;Fridge Grow 2.0&rdquo; die Möglichkeit, eigene Steuerungen abseits der vollautomatischen Klimaprogramme zu erstellen. In diesem Repository wird exemplarisch gezeigt, wie die Sensorwerte (Temperatur, relative Feuchtigkeit etc.) der Growbox ausgelesen werden können und Steuerparameter (Heizung, Entfeuchtung etc.) gesetzt werden können.
+Das Repository bietet erfahrenen und technisch versierten AnwenderInnen der Growbox &ldquo;Fridge Grow 2.0&rdquo; die Möglichkeit, eigene Steuerungen abseits der vollautomatischen Klimaprogramme zu erstellen. In diesem Repository wird exemplarisch gezeigt, wie die Sensorwerte (Temperatur, relative Feuchtigkeit etc.) der Growbox ausgelesen werden können, Steuerparameter (Heizung, Entfeuchtung etc.) gesetzt werden können und somit der `direct mode` verwendet werden kann.
 
 Für den regulären Gebrauch der Growbox ist dieses Repository nicht geeignet. Dafür wird die Verwendung der vollautomatischen Klimaprogramme von &ldquo;Fridge Grow 2.0&rdquo; empfohlen.
 
-Plantalytix bietet für dieses Repository und den Betrieb der Growbox im Arbeitsmodus `direct`(???) __KEINEN SUPPORT__.
+Plantalytix bietet für dieses Repository und den Betrieb der Growbox im Arbeitsmodus `direct mode`(???) __KEINEN SUPPORT__.
 
 <a name="inhalt" />
 
 ## Was beinhaltet das Repository?
 
-Das Repository beinhaltet die notwendigen Konfigurationsdateien für eine externe Steuerung der Growbox &ldquo;Fridge Grow 2.0&rdquo;, sowie die Anleitung dazu in diesem Wiki (siehe unten). Es handelt sich um ein Mimimalbeispiel, von dem ausgehend eigene Steuerungen (genannt Klimaprogramm, Klimamodus, Arbeitsmodus, control mode oder work mode) programmiert werden können. Die Steuerung wird mit Docker-Containern von folgenden Softwareanwendungen realisiert:
+Das Repository beinhaltet die notwendigen Konfigurationsdateien für eine externe Steuerung im `direct mode` der Growbox &ldquo;Fridge Grow 2.0&rdquo;. Die nötige Anleitung dazu findest du hier in diesem Wiki weiter unten. Es handelt sich um ein Mimimalbeispiel, von dem ausgehend eigene Steuerungen (genannt Klimaprogramm, Klimamodus, Arbeitsmodus, control mode oder work mode) programmiert werden können. Die Steuerung wird mit Docker-Containern von folgenden Softwareanwendungen realisiert:
 * Eclipse Mosquitto (ein MQTT-Broker)
 * InfluxDB (ein Datenbankmanagementsystem)
 * Node-RED (ein grafisches Programmierwerkzeug)
@@ -47,7 +47,7 @@ Durch den Einsatz von Docker-Containern ist der Betrieb in jedem modernen Betrie
 
 <a name="ideen" />
 
-## Welche Möglichkeiten ergeben sich durch eine individuelle Steuerung des Fridge Grow 2.0?
+## Welche Möglichkeiten ergeben sich durch eine individuelle Steuerung im `direct mode` des Fridge Grow 2.0?
 
 Individuelle Steuerungen ermöglichen es, Fridge Grow 2.0 für Anwendungen abseits der voreingestellten und automatischen Klimaprogamme zu nutzen. Einige Anwendungsbeispiele von Fridge Grow 2.0:
 * Thermocycler
@@ -63,12 +63,12 @@ Individuelle Steuerungen ermöglichen es, Fridge Grow 2.0 für Anwendungen absei
 
 <a name="hardware" />
 
-## Was ist für den Betrieb im &ldquo;direct mode&rdquo; technisch notwendig?
+## Was ist für den Betrieb im `direct mode` technisch notwendig?
 
 * Das Growbox Komplettset &ldquo;Fridge Grow 2.0&rdquo; von Plantalytix ([hier](https://shop.plantalytix.com/https/shopplantalytixcom/Growbox-Komplettset-Fridge-Grow-20) zu bestellen) mit der Firmware-Version ??? oder höher.
 * Einen Steuerungscomputer, der während des Betriebs immer laufen muss (PC, Server, Mini-PC oder Ähnliches). Die genauen Anforderungen sind <a name="installationsschritt01" />unten</a> zu finden.
 * Ein gemeinsames WLAN, mit dem die Growbox und der Computer verbunden sind.
-* Für die Installation eine schnelle Internetverbindung des Computers und ca. 550 MB??? Datenvolumen.
+* Für die Installation eine schnelle Internetverbindung des Computers und ca. 550 MB Datenvolumen.
 
 ---
 
@@ -76,7 +76,7 @@ Individuelle Steuerungen ermöglichen es, Fridge Grow 2.0 für Anwendungen absei
 
 # Schritt-für-Schritt Installationsanleitung
 Diese Anleitung ist gültig für einen Steuerungscomputer, der mit Ubuntu oder einer anderen Linux-Distribution (z.B. Raspberry Pi OS) läuft. Für andere Betriebssysteme müssen die Schritte entsprechend angepasst werden. In Links auf externe Anleitungen dort bitte immer die Anleitung für das entsprechende Betriebssystem verwenden.\
-Die Inbetriebnahme und die Bedienung des Moduls der Growbox sind ausführlich in der Originalbetriebsanleitung von Fridge Grow 2.0 beschrieben. Es wird daher auf diese Betriebsanleitung verwiesen. Downloade sie bitte und mache dich damit vertraut. Finden kannst du sie im [Infohub](https://www.plantalytix.com/infohub/) von plantalytix unter "Download" oder im direkten Link [hier](https://www.plantalytix.com/?jet_download=606673f4f8d551bdc11256d842a258e905341743).
+Die Inbetriebnahme und die Bedienung des Moduls der Growbox sind ausführlich in der Originalbetriebsanleitung von Fridge Grow 2.0 beschrieben. Es wird einige Male auf diese Betriebsanleitung verwiesen. Downloade sie bitte und mache dich damit vertraut. Finden kannst du sie im [Infohub](https://www.plantalytix.com/infohub/) von plantalytix unter "Download" oder im direkten Link [hier](https://www.plantalytix.com/?jet_download=606673f4f8d551bdc11256d842a258e905341743).
 
 Die einzelnen Installationsschritte:
 
@@ -95,26 +95,26 @@ Die einzelnen Installationsschritte:
 
 
 ## 1. Die Umgebung aufsetzen
-Folgendes muss für den "direct"-workmode vorhanden sein. __Nur wenn die folgenden vier Punkte erfüllt sind, ist der Betrieb im "direct"-workmode möglich!__
+Folgendes muss für eine eigene Steuerung im `direct mode` vorhanden sein. __Nur wenn die folgenden vier Punkte erfüllt sind, ist der Betrieb möglich!__
 1. Einen Steuerungscomputer, der während des Betriebs immer laufen muss (PC, Server, Mini-PC oder Ähnliches).
-2. Ein Betriebssystem, welches up-to-date ist. Idealerweise linux-basierend, z.B. Ubuntu.
-3. Ein gemeinsames WLAN, mit dem die Growbox und der Computer verbunden sind. Das Verbinden der Growbox mit dem WLAN ist in der Originalbetriebsanleitung von Fridge Grow 2.0 unter dem Kaptiel "Verbindung mit dem Heimnetzwerk" zu finden (in der Originalbetriebsanleitung wird das WLAN "Heimnetzwerk" genannt).
-4. Eine fixe IP für den verwendeten Computer.
-5. Am Steuerungscomputer ein Speicherplatz, wo die Daten der Docker-Container (inklusive Messdaten) liegen werden. Auf diesem Platz wird der unten genannte Ordner `fridgegrow2.0-main` entpackt werden. Dieser Ordner muss auch für nicht-root (nicht-Admin) Benutzer volle Zugriffsrechte erlauben. Für die Installation werden ca. ??? MB Speicherplatz benötigt. Mit der Zeit wird der Platzbedarf Aufgrund der Messdaten anwachsen.
+2. Ein Betriebssystem, welches up-to-date ist. Am besten eignet sich ein linux-basierendes Betriebssystem wie Ubuntu oder Raspberry Pi OS.
+3. Ein gemeinsames WLAN, mit dem die Growbox und der Computer verbunden sind. Das Verbinden der Growbox mit dem WLAN ist in der Originalbetriebsanleitung von Fridge Grow 2.0 unter dem Kaptiel "Verbindung mit dem Heimnetzwerk" zu finden (in der Originalbetriebsanleitung wird das WLAN als "Heimnetzwerk" bezeichnet).
+4. Eine fixe IP für den Steuerungscomputer.
+5. Am Steuerungscomputer ein Speicherplatz, wo die Daten der Docker-Container (inklusive Messdaten) liegen werden. Auf diesem Platz wird der unten genannte Ordner `fridgegrow2.0-main` entpackt werden. __Dieser Ordner muss auch für nicht-root (nicht-Admin) Benutzer volle Zugriffsrechte erlauben.__ Für die Installation werden ca. ??? MB Speicherplatz benötigt. Mit der Zeit wird der Platzbedarf Aufgrund der Messdaten anwachsen.
 
 <a name="installationsschritt02" />
 
 ## 2. Installation von Docker
 1. Auf [dieser Seite](https://docs.docker.com/engine/install/) findest du die Links zu den Installationsanleitungen für die `Docker Engine` (für Linux-basierte Systeme wie z.B. Ubuntu und Raspberry Pi OS) und `Docker Desktop` (für macOS und Windows). Folge dem Link für das Betriebssystem deines Computers und installiere Docker wie dort beschrieben. Beachte die dort beschriebenen Systemvoraussetzungen.
 2. Vergewissere dich, dass Docker erfolgreich installiert wurde, z.B. mit dem `hello-world` Docker Image. Die Anleitung dazu ist üblicherweise in der Docker-Installationsanleitung am Schluss zu finden.
-3. Nach der Installation müssen Einstellungen gesetzt werden, damit Docker und die nötigen Container verlässlich laufen. Dies hat mit User-Rechten in den Betriebssystemen zu tun. Für Linux-basierte Betriebssysteme ist der Schritt ["Manage Docker as a non-root user"](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) notwendig. Für andere Systeme ist dieser Schritt in der jeweiligen Installationsanleitung zu finden.
+3. __Nach der Installation musst du Einstellungen machen, damit Docker und die nötigen Container verlässlich laufen.__ Dies hat mit User-Rechten in den Betriebssystemen zu tun. Für Linux-basierte Betriebssysteme ist der Schritt ["Manage Docker as a non-root user"](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) notwendig. Für andere Systeme ist dieser Schritt in der jeweiligen Installationsanleitung zu finden.
 
 <a name="installationsschritt03" />
 
 ## 3. Herunterladen des Respositorys
 1. Lade folgende zip-Datei auf deinen Computer: https://github.com/plantalytix/fridgegrow2.0/archive/refs/heads/main.zip
-2. Entpacke den darin enthaltenen Ordner `fridgegrow2.0-main` an den oben ausgewählten Speicherplatz, wo auch nicht-root Benutzer volle Zugriffsrechte haben. In Ubuntu bietet sich das eigene Home-Verzeichnis (`~/`) an.
-3. Vergewissere dich nochmals, dass nicht-root Benutzer volle Zugriffsrechte auf den gespeicherten Ordner und alle sub-Ordner und darin enthaltene Dateien haben.
+2. Entpacke den darin enthaltenen Ordner `fridgegrow2.0-main` an den oben ausgewählten Speicherplatz, wo auch nicht-root Benutzer volle Zugriffsrechte haben. In Linux bietet sich das eigene Home-Verzeichnis (`~/`) an.
+3. __Vergewissere dich nochmals, dass nicht-root Benutzer volle Zugriffsrechte auf den gespeicherten Ordner und alle sub-Ordner und darin enthaltene Dateien haben.__
 
 <a name="installationsschritt04" />
 
@@ -122,18 +122,20 @@ Folgendes muss für den "direct"-workmode vorhanden sein. __Nur wenn die folgend
 1. Navigiere in den oben entpackten Ordner und dort in den Unterordner `plantalytix`. Darin findest du die Datei `compose.yaml`. Diese Datei muss mit Docker gestartet werden. In Linux funktioniert das so:
    * Öffne ein Terminal und navigiere in den Ordner, in dem die Datei `compose.yaml` liegt.
    * Führe folgenden Befehl aus: `docker compose up -d`
-2. Beim ersten Ausführen von Docker werden die nötigen Dateien heruntergeladen (ca. ??? MB). Danach werden die Docker Services geladen. Diese sind die Container
+2. Beim ersten Ausführen von Docker werden die nötigen Dateien heruntergeladen (ca. 550 MB). Danach werden die Docker Services geladen. Diese sind die Container
    * plantalytix-mosquitto
    * plantalytix-influxdb
    * plantalytix-nodered
-   * plantalytix-grafana\
+   * plantalytix-grafana
+   
 sowie das Docker-Netzwerk
-   * plantalytix_default.
+
+   * plantalytix_default
 
 Im Terminal sieht dies nach erfolgreichem Starten typischerweise so aus:
 [[/images/dockerContainersUp.png]]
 
-3. Falls ein Service nicht erfolgreich startet, dann muss dies behoben werden, bevor die weiteren Installationsschritte ausgeführt werden. Dazu bitte das Internet zu Docker befragen. Der Befehl `docker compose logs -f` ist auch hilfreich. Dieser Befehl zeigt alle Log-Einträge der Services an.
+3. Falls ein Service nicht erfolgreich startet, dann muss dies behoben werden, bevor die weiteren Installationsschritte ausgeführt werden. Dazu bitte das Internet zu Docker befragen. Auch der Befehl `docker compose logs -f` ist für die Fehlersuche hilfreich. Dieser Befehl zeigt alle Log-Einträge der Services an.
 
 <a name="installationsschritt05" />
 
@@ -152,15 +154,15 @@ Mit dem Programm [MQTT-Explorer](https://mqtt-explorer.com/) kann die Verbindung
 | Feld | Wert |
 | :--- | :--- |
 | Name | frei wählbar, z.B. `plantalytix-mqtt-test` |
-| Validate Certificate | aktivieren |
-| encryption (tls) | deaktivieren |
-| protocol | `mqtt://` |
-| host | `localhost` |
-| port | `1883` |
-| username | leer lassen |
-| password | leer lassen |
+| Validate certificate | aktivieren |
+| Encryption (tls) | deaktivieren |
+| Protocol | `mqtt://` |
+| Host | `localhost` |
+| Port | `1883` |
+| Username | leer lassen |
+| Password | leer lassen |
 
-Dann auf `connect` klicken.\
+Dann auf `CONNECT` klicken.\
 Nun sollten jede Sekunde die aktuellen Werte, die über MQTT vom Modul übertragen werden, im MQTT-Broker aufscheinen. Das Topic ist `/devices/plantalytix/status/sensors`.
 
 <a name="installationsschritt07" />
