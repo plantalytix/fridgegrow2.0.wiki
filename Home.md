@@ -72,7 +72,7 @@ Individuelle Steuerungen ermöglichen es, &ldquo;Fridge Grow 2.0&rdquo; für Anw
 Diese Anleitung ist gültig für einen Steuerunscomputer, der mit Ubuntu oder einer anderen Linux-Distribution (z.B. Raspberry Pi OS) läuft. Für andere Betriebssysteme müssen die Schritte entsprechend angepasst werden. Dies ist von dem/der AnwenderIn selbst zu recherchieren. In Links auf externe Anleitungen dort bitte immer die Anleitung für das entsprechende Betriebssystem verwenden.\
 Die Inbetriebnahme und die Bedienung des Moduls der Growbox sind ausführlich in der Originalbetriebsanleitung von Fridge Grow 2.0 beschrieben. Es wird daher oft auf diese Betriebsanleitung verwiesen. Lade sie dir daher bitte runter und mache dich damit vertraut. Finden kannst du sie im [Infohub](https://www.plantalytix.com/infohub/) von plantalytix unter "Download" oder im direkten Link [hier](https://www.plantalytix.com/?jet_download=606673f4f8d551bdc11256d842a258e905341743)).
 
-<a name="installationsschritt1" />
+<a name="installationsschritt01" />
 
 ### 1. Die Umgebung aufsetzen
 Folgendes muss für den "direct"-workmode vorhanden sein. __Nur wenn die folgenden vier Punkte erfüllt sind, ist der Betrieb im "direct"-workmode möglich!__
@@ -82,15 +82,21 @@ Folgendes muss für den "direct"-workmode vorhanden sein. __Nur wenn die folgend
 4. Eine fixe IP für den verwendeten Computer.
 5. Am Steuerungscomputer ein Speicherplatz, wo die Daten der Docker-Container (inklusive Messdaten) liegen werden. Auf diesem Platz wird der unten genannte Ordner `fridgegrow2.0-main` entpackt werden. Dieser Ordner muss auch für nicht-root (nicht-Admin) Benutzer volle Zugriffsrechte erlauben. Für die Installation werden ca. ??? MB Speicherplatz benötigt. Mit der Zeit wird der Platzbedarf Aufgrund der Messdaten anwachsen.
 
+<a name="installationsschritt02" />
+
 ### 2. Installation von Docker
 1. Auf [dieser Seite](https://docs.docker.com/engine/install/) findest du die Links zu den Installationsanleitungen für die `Docker Engine` (für Linux-basierte Systeme wie z.B. Ubuntu und Raspberry Pi OS) und `Docker Desktop` (für macOS und Windows). Folge dem Link für das Betriebssystem deines Computers und installiere Docker wie dort beschrieben. Beachte die dort beschriebenen Systemvoraussetzungen.
 2. Vergewissere dich, dass Docker erfolgreich installiert wurde, z.B. mit dem `hello-world` Docker Image. Die Anleitung dazu ist üblicherweise in der Docker-Installationsanleitung am Schluss zu finden.
 3. Nach der Installation müssen Einstellungen gesetzt werden, damit Docker und die nötigen Container verlässlich laufen. Dies hat mit User-Rechten in den Betriebssystemen zu tun. Für Linux-basierte Betriebssysteme ist der Schritt ["Manage Docker as a non-root user"](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) notwendig. Für andere Systeme ist dieser Schritt in der jeweiligen Installationsanleitung zu finden.
 
+<a name="installationsschritt03" />
+
 ### 3. Herunterladen des Respositorys
 1. Lade folgende zip-Datei auf deinen Computer: https://github.com/plantalytix/fridgegrow2.0/archive/refs/heads/main.zip
 2. Entpacke den darin enthaltenen Ordner `fridgegrow2.0-main` an den oben ausgewählten Speicherplatz, wo auch nicht-root Benutzer volle Zugriffsrechte haben. In Ubuntu bietet sich das eigene Home-Verzeichnis (`~/`) an.
 3. Vergewissere dich nochmals, dass nicht-root Benutzer volle Zugriffsrechte auf den gespeicherten Ordner und alle sub-Ordner und darin enthaltene Dateien haben.
+
+<a name="installationsschritt04" />
 
 ### 4. Starten der Docker-Container
 1. Navigiere in den oben entpackten Ordner und dort in den Unterordner `plantalytix`. Darin findest du die Datei `compose.yaml`. Diese Datei muss mit Docker gestartet werden. In Linux funktioniert das so:
@@ -109,11 +115,15 @@ Im Terminal sieht dies nach erfolgreichem Starten typischerweise so aus:
 
 3. Falls ein Service nicht erfolgreich startet, dann muss dies behoben werden, bevor die weiteren Installationsschritte ausgeführt werden. Dazu bitte das Internet zu Docker befragen. Der Befehl `docker compose logs -f` ist auch hilfreich. Dieser Befehl zeigt alle Log-Einträge der Services an.
 
+<a name="installationsschritt05" />
+
 ### 5. Einstellen des Moduls (Einschub) der Growbox
 1. Gehe im Menü des Displays auf "Connection???" und wähle dort "direct???". Das Navigieren am Display ist in der Originalbetriebsanleitung im Kapitel "Einstellungen direkt über das Display vornehmen" erklärt.
 2. Gehe im Untermenü des Displays auf "???" und gib die fixe IP des Computers ein.
 3. ???Die Rückmeldung am Display abwarten.???
 4. ???Einstellen des direct Mode.???
+
+<a name="installationsschritt06" />
 
 ### 6. Überprüfen, ob die Verbindung zwischen dem Modul und dem MQTT-Broker aktiv ist
 Dieser Schritt ist nicht zwingend notwendig, wird aber stark empfohlen. Ohne der funktionierenden Verbindung via MQTT zwischen dem Modul und dem MQTT-Broker funktionieren alle weitern Schritte nicht.\
@@ -130,15 +140,19 @@ Mit dem Programm [MQTT-Explorer](https://mqtt-explorer.com/) kann die Verbindung
 Dann auf `connect` klicken.\
 Nun sollten jede Sekunde die aktuellen Werte, die über MQTT vom Modul übertragen werden, im MQTT-Broker aufscheinen. Das Topic ist `/devices/plantalytix/status/sensors`.
 
+<a name="installationsschritt07" />
+
 ### 7. InfluxDB einstellen
 1. In einem Browser am Steuerungcomputer zur Adresse [http://localhost:8086](http://localhost:8086) gehen.
 2. Dann öffnet sich der Login-Screen (???Screenshot) von InfluxDB. Dort mit folgenden Zugangsdaten einloggen:
    * user: `my_influxdb_admin`
    * password: `my_influxdb_password`
-3. ???In InfluxDB die ID des Buckets `my_bucket` kopieren und extern notieren/speichern. (???Screenshot)
+3. ???In InfluxDB die ID des Buckets `my_bucket` kopieren und extern notieren/speichern. (Anleitung & ???Screenshot)
 
-### 8. Node-RED einstellen und Flow starten
-1. In Node-RED müssen noch notwendige Packages installiert werden Dazu im Terminal folgendes eingeben:
+<a name="installationsschritt08" />
+
+### 8. Node-RED einrichten und Flow starten
+1. In Node-RED müssen noch notwendige Packages installiert werden. Dazu im Terminal folgendes eingeben:
    * `docker exec -it plantalytix-nodered /bin/bash`
    * `	cd /data`
    * `	npm install node-red-contrib-hysteresis node-red-contrib-influxdb node-red-node-pidcontrol` (etwaige "notices" können ignoriert werden)
@@ -172,18 +186,47 @@ Nun sollten jede Sekunde die aktuellen Werte, die über MQTT vom Modul übertrag
 | LIGHT_SUNRISE | 08:00 | ??? |
 | LIGHT_SUNSET | 22:00 | ??? |
 
-   2. Den flow mit `deploy` (???Screenshot) starten.
+   2. Den Flow mit `deploy` (???Screenshot) starten.
+5. In der Flow-Ansicht (Name??? Screenshot???) sollten nun jede Sekunde die Werte des Moduls einlangen. Dies ist durch kurzes Aufblinken der Nodes (???welcher) sichtbar (Screenshot???).
 
+<a name="installationsschritt09" />
 
 ### 9. Überprüfen, ob Daten in influxdb ankommen und gespeichert werden
+1. In influxdb einloggen, wie <a href="#installationsschritt07">oben</a> beschrieben.
+2. Links auf `data explorer` klicken (Screenshot?). Der `data explorer` sollte sich öffnen (Screenshot?).
+3. Im `data explorer` unten Daten auswählen und darstellen lassen:
+   1. Anleitung schreiben???
 
-### 10. Grafana
+<a name="installationsschritt10" />
 
-
-
-
-
-
+### 10. Grafana einrichten und Daten darstellen
+1. In einem Browser am Steuerungcomputer zur Adresse [http://localhost:3000](http://localhost:3000) gehen.
+2. Dann öffnet sich der Login-Screen (???Screenshot) von Grafana. Dort mit folgenden Zugangsdaten einloggen:
+   * user: `my_grafana_admin`
+   * password: `my_grafana_password`
+3. Einrichten der Datenquelle (`data source`):
+   1. Im Grafana-Menü auf `Data sources` gehen
+   2. Dort auf `Add data source` klicken
+   3. Aus der Liste `Time series databases`: `InfluxDB` auswählen
+   4. Dort in den `influxdb`-`Settings` folgendes eingeben:
+|     :---:      |     :---:      |     :---:      |
+| Name | frei wählbar, z.B. `influxdb` |  |
+| Query language | `InfluxQL` |  |
+| HTTP: URL | `http://plantalytix-influxdb:8086` |  |
+| HTTP: Allowed cookies | leer lassen |  |
+| HTTP: Timeout | leer lassen |  |
+| Auth | `Basic Auth` aktivieren, den rest deaktiviert lassen |  |
+| Basic Auth Details: User | `my_grafana_admin` |  |
+| Basic Auth Details: Password | `my_grafana_password` |  |
+| Custom HTTP Headers | leer lassen |  |
+| InfluxDB Details: Database | `my_bucket` |  |
+| InfluxDB Details: User | `my_influxdb_admin` |  |
+| InfluxDB Details: Password | `my_token` |  |
+| InfluxDB Details: HTTP Method| `POST` |  |
+| InfluxDB Details: Min time interval | `1s` |  |
+| InfluxDB Details: Max series | Voreinstellung lassen (1000) |  |
+   5. Auf `Save & test` klicken
+   6. Es sollten die Meldungen `???` kommen.
 
 
 
@@ -191,7 +234,7 @@ Nun sollten jede Sekunde die aktuellen Werte, die über MQTT vom Modul übertrag
 
 ## Kurzanleitung der Steuerung (Artikel ist noch in Bearbeitung)
 
-Alle unsere Geräte können mit ihrer internen Regelung verdendet werden, das Gerät arbeitet dann wie im normalen Betrieb, die Konfiguration erfolgt aber über den lokalen MQTT Server.
+Alle unsere Gerät¨e können mit ihrer internen Regelung verwendet werden, das Gerät arbeitet dann wie im normalen Betrieb, die Konfiguration erfolgt aber über den lokalen MQTT Server.
 
 Alternativ kann jedes Gerät in einen Direktsteuermodus versetzt werden. Die interne Regelung ist dann inaktiv, sämtliche Ausgänge des Geräts werden direkt über MQTT gesteuert. Mit der Direktregelung können alternative Anwendungen realisiert werden.
 
