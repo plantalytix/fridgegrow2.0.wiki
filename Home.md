@@ -153,6 +153,7 @@ Im Terminal sieht dies nach erfolgreichem Starten typischerweise so aus:
    5. Navigiere zum Menüpunkt `connect`. Drücke den Drehknopf neben dem Display. Es erscheint die Meldung `connected`. Drücke den Drehknopf erneut. Das Modul startet nun neu und befindet sich im `direct mode`.
 
 [[/images/plantalytix_display_connect.JPG] | width=100]
+<img src="/images/plantalytix_display_connect.JPG" width="100">
 [[/images/plantalytix_display_connected.JPG]]
    
    
