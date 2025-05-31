@@ -31,13 +31,13 @@ Das Repository bietet erfahrenen und technisch versierten AnwenderInnen der Grow
 
 Für den regulären Gebrauch der Growbox ist dieses Repository nicht geeignet. Dafür wird die Verwendung der vollautomatischen Klimaprogramme von &ldquo;Fridge Grow 2.0&rdquo; empfohlen.
 
-Plantalytix bietet für dieses Repository und den Betrieb der Growbox im Arbeitsmodus `direct mode`(???) __KEINEN SUPPORT__.
+Plantalytix bietet für dieses Repository und den Betrieb der Growbox im `direct mode`(???) __KEINEN SUPPORT__.
 
 <a name="inhalt" />
 
 ## Was beinhaltet das Repository?
 
-Das Repository beinhaltet die notwendigen Konfigurationsdateien für eine externe Steuerung im `direct mode` der Growbox &ldquo;Fridge Grow 2.0&rdquo;. Die nötige Anleitung dazu findest du hier in diesem Wiki weiter unten. Es handelt sich um ein Mimimalbeispiel, von dem ausgehend eigene Steuerungen (genannt Klimaprogramm, Klimamodus, Arbeitsmodus, control mode oder work mode) programmiert werden können. Die Steuerung wird mit Docker-Containern von folgenden Softwareanwendungen realisiert:
+Das Repository beinhaltet die notwendigen Konfigurationsdateien für eine externe Steuerung im `direct mode` der Growbox &ldquo;Fridge Grow 2.0&rdquo;. Die nötige Anleitung dazu findest du hier in diesem Wiki weiter unten. Es handelt sich um ein Mimimalbeispiel, von dem ausgehend eigene Steuerungen programmiert werden können. Die Steuerung wird mit Docker-Containern von folgenden Softwareanwendungen realisiert:
 * Eclipse Mosquitto (ein MQTT-Broker)
 * InfluxDB (ein Datenbankmanagementsystem)
 * Node-RED (ein grafisches Programmierwerkzeug)
@@ -65,7 +65,7 @@ Individuelle Steuerungen ermöglichen es, Fridge Grow 2.0 für Anwendungen absei
 
 ## Was ist für den Betrieb im `direct mode` technisch notwendig?
 
-* Das Growbox Komplettset &ldquo;Fridge Grow 2.0&rdquo; von Plantalytix ([hier](https://shop.plantalytix.com/https/shopplantalytixcom/Growbox-Komplettset-Fridge-Grow-20) zu bestellen) mit der Firmware-Version ??? oder höher.
+* Das Growbox Komplettset &ldquo;Fridge Grow 2.0&rdquo; von Plantalytix ([hier](https://shop.plantalytix.com/https/shopplantalytixcom/Growbox-Komplettset-Fridge-Grow-20) zu bestellen).
 * Einen Steuerungscomputer, der während des Betriebs immer laufen muss (PC, Server, Mini-PC oder Ähnliches). Die genauen Anforderungen sind <a name="installationsschritt01" />unten</a> zu finden.
 * Ein gemeinsames WLAN, mit dem die Growbox und der Computer verbunden sind.
 * Für die Installation eine schnelle Internetverbindung des Computers und ca. 550 MB Datenvolumen.
@@ -133,17 +133,33 @@ sowie das Docker-Netzwerk
    * plantalytix_default
 
 Im Terminal sieht dies nach erfolgreichem Starten typischerweise so aus:
-[[/images/dockerContainersUp.png]]
+[[/images/plantalytix_docker_containers_up.png]]
 
 3. Falls ein Service nicht erfolgreich startet, dann muss dies behoben werden, bevor die weiteren Installationsschritte ausgeführt werden. Dazu bitte das Internet zu Docker befragen. Auch der Befehl `docker compose logs -f` ist für die Fehlersuche hilfreich. Dieser Befehl zeigt alle Log-Einträge der Services an.
 
 <a name="installationsschritt05" />
 
-## 5. Einstellen des Moduls (Einschub) der Growbox
-1. Gehe im Menü des Displays auf "Connection???" und wähle dort "direct???". Das Navigieren am Display ist in der Originalbetriebsanleitung im Kapitel "Einstellungen direkt über das Display vornehmen" erklärt.
-2. Gehe im Untermenü des Displays auf "???" und gib die fixe IP des Computers ein.
-3. ???Die Rückmeldung am Display abwarten.???
-4. ???Einstellen des direct Mode.???
+## 5. Einstellen des Moduls (Einschub) der Growbox und aktivieren des `direct mode`
+1. Sammle Erfahrung mit den voreingestellten Klimaprogammen.
+2. Das Modul bzw. das Growbox-Komplettset muss installiert sein und über das Portal in Betrieb sein. Folge dazu den Kapiteln "Aufstellung und Montage" und "Inbetriebnahme" der Originalbetriebsanleitung. Der Betrieb im "Normalmodus" über das Portal ist notwendig, damit die Firmware auf dem aktuellen Stand ist. Außerdem kann dann jederzeit vom `direct mode`  wieder auf den "Normalbetrieb" und die voreingestellten Klimaprogramme gewechselt werden.
+3. Aktivieren des `direct mode`:
+   1. Gehe im Menü am Display des Moduls in den Menüpunkt `WiFi Connection`. Wie du im Menü am Display navigierst, findest du in der Originalbestriebsanleitung unter "Einstellungen direkt über das Display vornehmen".
+   2. Gehe in das Untermenü `custom connection`.
+   3. Navigiere zum Menüpunkt `MQTT Server`. Gib dort die IP des Steuerungscomputers ein. 
+   
+[[/images/plantalytix_display_mqtt_server.JPG]]
+
+   4. Wenn du nur ein Modul betreibst, dann musst du nur die IP-Adresse des Steuerungscomputers eingeben. Lass die restlichen Einstellungen so, wie sie voreingestellt sind (MQTT User, MQTT Port, MQTT Password, MQTT Identifier, .
+   5. Navigiere zum Menüpunkt `connect`. Drücke den Drehknopf neben dem Display. Es erscheint die Meldung `connected`. Drücke den Drehknopf erneut. Das Modul startet nun neu und befindet sich im `direct mode`.
+
+[[/images/plantalytix_display_connect.JPG]]
+[[/images/plantalytix_display_connected.JPG]]
+   
+   
+* Um aus dem `direct mode` wieder in den Normalbetrieb zu wechseln:
+   1. Gehe im Menü am Display des Moduls in den Menüpunkt `WiFi Connection`. 
+   2. Gehe in das Untermenü `custom connection`.
+   3. Navigiere zum Menüpunkt `disconnect`. Drücke den Drehknopf neben dem Display. Das Modul wechselt nun in den Normalbetrieb.
 
 <a name="installationsschritt06" />
 
