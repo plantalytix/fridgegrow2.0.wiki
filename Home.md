@@ -178,11 +178,11 @@ Mit dem Programm [MQTT-Explorer](https://mqtt-explorer.com/) kann die Verbindung
 | Username | leer lassen |
 | Password | leer lassen |
 
-[[plantalytix_mqtt_explorer_settings.png]]
+[[/images/plantalytix_mqtt_explorer_settings.png]]
 
 Dann auf `CONNECT` klicken.\
 Nun sollten alle 10 Sekunden die aktuellen Werte, die über MQTT vom Modul übertragen werden, im MQTT-Broker als neue Nachrichten aufscheinen. Neue Nachrichten sind erkennbar, indem das Topic kurz aufblinkt. Hier ein Beispiel:
-[[plantalytix_mqtt_explorer_messages.png]]
+[[/images/plantalytix_mqtt_explorer_messages.png]]
 
 <a name="installationsschritt07" />
 
