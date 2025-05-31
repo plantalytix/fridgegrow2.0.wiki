@@ -152,7 +152,7 @@ Im Terminal sieht dies nach erfolgreichem Starten typischerweise so aus:
    4. Wenn du nur ein Modul betreibst, dann musst du nur die IP-Adresse des Steuerungscomputers eingeben. Lass die restlichen Einstellungen so, wie sie voreingestellt sind (MQTT User, MQTT Port, MQTT Password, MQTT Identifier, .
    5. Navigiere zum Menüpunkt `connect`. Drücke den Drehknopf neben dem Display. Es erscheint die Meldung `connected`. Drücke den Drehknopf erneut. Das Modul startet nun neu und befindet sich im `direct mode`.
 
-[[/images/plantalytix_display_connect.JPG]]
+[[/images/plantalytix_display_connect.JPG] | width=100]
 [[/images/plantalytix_display_connected.JPG]]
    
    
