@@ -132,7 +132,7 @@ sowie das Docker-Netzwerk
 
    * plantalytix_default
 
-Im Terminal sieht dies nach erfolgreichem Starten typischerweise so aus:
+Im Terminal sieht dies nach erfolgreichem Starten typischerweise so aus und kann danach geschlossen werden:
 [[/images/plantalytix_docker_containers_up.png]]
 
 3. Falls ein Service nicht erfolgreich startet, dann muss dies behoben werden, bevor die weiteren Installationsschritte ausgeführt werden. Dazu bitte das Internet zu Docker befragen. Auch der Befehl `docker compose logs -f` ist für die Fehlersuche hilfreich. Dieser Befehl zeigt alle Log-Einträge der Services an.
@@ -188,31 +188,70 @@ Nun sollten alle 10 Sekunden die aktuellen Werte, die über MQTT vom Modul über
 
 ## 7. InfluxDB einstellen
 1. In einem Browser am Steuerungcomputer zur Adresse [http://localhost:8086](http://localhost:8086) gehen.
-2. Dann öffnet sich der Login-Screen (???Screenshot) von InfluxDB. Dort mit folgenden Zugangsdaten einloggen:
+2. Dann öffnet sich der Login-Screen von InfluxDB. Dort mit folgenden Zugangsdaten einloggen:
    * user: `my_influxdb_admin`
    * password: `my_influxdb_password`
-3. ???In InfluxDB die ID des Buckets `my_bucket` kopieren und extern notieren/speichern. (Anleitung & ???Screenshot)
+   
+[[/images/plantalytix_influxdb_startscreen.png]]
 
+3. Nach erfolgreichem Login kann das Browserfenster geschlossen werden.
+   
 <a name="installationsschritt08" />
 
 ## 8. Node-RED einrichten und Flow starten
-1. In Node-RED müssen noch notwendige Packages installiert werden. Dazu im Terminal folgendes eingeben:
+1. In Node-RED müssen noch notwendige Packages installiert werden. Öffne dazu ein Terminal und gib folgendes ein:
    * `docker exec -it plantalytix-nodered /bin/bash`
-   * `	cd /data`
-   * `	npm install node-red-contrib-hysteresis node-red-contrib-influxdb node-red-node-pidcontrol` (etwaige "notices" können ignoriert werden)
+   * `cd /data`
+   * `npm install node-red-contrib-hysteresis node-red-contrib-influxdb node-red-node-pidcontrol` (etwaige "notices" können ignoriert werden)
    * `exit`
    * `docker stop plantalytix-nodered`
-   * `	docker start plantalytix-nodered`
-2. In einem Browser am Steuerungcomputer zur Adresse [http://localhost:1880](http://localhost:1880) gehen. Es können folgende Fehlermeldungen aufscheinen:
+   * `docker start plantalytix-nodered`
+   * Das sieht danach so aus:
+
+[[/images/plantalytix_terminal_nodered_postinstall.png]]
+
+   * Du kannst das Terminal schließen.
+   
+2. In einem Browser am Steuerungcomputer zur Adresse [http://localhost:1880](http://localhost:1880) gehen.
+3. Das Willkommensfenster in Node-RED kannst du schließen.
+4. Es können folgende Fehlermeldungen aufscheinen:
    * `Credentials could not be decrypted. The flow credential file is encrypted, but the project's encryption key is missing or invalid. The flow credential file will be reset on the next deployment. Any existing flow credentials will be cleared.`
    * `HttpError: unauthorized access`
-3. Ein Token im influxdb-node-server muss noch richtig gesetzt werden. Dazu
-   1. Im Flow auf einen `influxdb-out`-node doppelklicken (??? Screenshot).
-   2. Den influxdb-Server editieren (???Screenshot).
+   
+[[/images/plantalytix_nodered_errors.png]]
+
+   * Das Fenster mit diesen Fehlermeldungen kannst du mit `close` schließen.
+
+5. Ein Token im influxdb-node-server muss noch richtig gesetzt werden. Dazu
+   1. Im Flow auf einen `influxdb-out`-node doppelklicken.
+   
+   [[/images/plantalytix_nodered_node.png]]
+      
+   2. Auf das Bleistift-Symbol klicken.
+   
+   [[/images/plantalytix_nodered_pencil.png]]
+      
    3. Unter "Token" folgendes eingeben: `my_token`
-   4. Die Einstellungen vom `influxdb-out`-node schließen
-4. Den Flow starten:
-   1. Achtung, wenn der Flow gestartet wird, sind standardmäßig folgende Werte gesetzt. Diese Werte sind als `Global Environment Variables` unter den Settings in Node-RED gesetzt und hier zu finden: (???Screenshot).
+   
+   [[/images/plantalytix_nodered_token.png]]
+   
+   4. Auf "Update" klicken
+   
+   [[/images/plantalytix_nodered_update.png]]
+   
+   5. Auf "Done" klicken
+   
+   [[/images/plantalytix_nodered_done.png]]
+          
+6. __Achtung__, wenn der Flow im nächsten gestartet wird, sind standardmäßig folgende Werte gesetzt. Diese Werte sind als `Global Environment Variables` unter den Settings in Node-RED gesetzt und hier zu finden:
+
+[[/images/]]
+
+[[/images/]]
+
+[[/images/]]
+
+[[/images/]]
    
 | Name der Variable | default-Wert | Beschreibung |
 | :--- | ---:| :---: |
@@ -230,8 +269,11 @@ Nun sollten alle 10 Sekunden die aktuellen Werte, die über MQTT vom Modul über
 | LIGHT_SUNRISE | 08:00 | ??? |
 | LIGHT_SUNSET | 22:00 | ??? |
 
-   2. Den Flow mit `deploy` (???Screenshot) starten.
-5. In der Flow-Ansicht (Name??? Screenshot???) sollten nun jede Sekunde die Werte des Moduls einlangen. Dies ist durch kurzes Aufblinken der Nodes (???welcher) sichtbar (Screenshot???).
+7. Den Flow mit `deploy` starten. Es kann kurz die Meldung aufscheinen "unused nodes"???
+
+[[/images/plantalytix_nodered_deploy.png]]
+
+8. In der Flow-Ansicht (Name??? Screenshot???) sollten nun jede Sekunde die Werte des Moduls einlangen. Dies ist durch kurzes Aufblinken der Nodes (???welcher) sichtbar (Screenshot???).
 
 <a name="installationsschritt09" />
 
