@@ -90,7 +90,7 @@ Die einzelnen Installationsschritte:
 8. <a href="#installationsschritt08">Node-RED einrichten und Flow starten</a>
 9. <a href="#installationsschritt09">Überprüfen, ob Daten in influxdb ankommen und gespeichert werden</a>
 10. <a href="#installationsschritt10">Grafana einrichten und Daten darstellen</a>
-11. <a name="installationsschritt11" />Eigene Steuerung programmieren</a>
+11. <a href="#installationsschritt11" />Eigene Steuerung programmieren</a>
 
 <a name="installationsschritt01" />
 
@@ -348,6 +348,7 @@ Nun sollten alle 10 Sekunden die aktuellen Werte, die über MQTT vom Modul über
 <a name="installationsschritt11" />
 
 ## 11. Eigene Steuerung programmieren
+
 Kurzer Absatz bzgl. Node-RED programmieren.???
 
 ---
