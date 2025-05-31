@@ -286,7 +286,7 @@ Nun sollten alle 10 Sekunden die aktuellen Werte, die über MQTT vom Modul über
    1. `my_bucket` auswählen im Reiter `FROM`
    2. `sensors` auswählen im ersten `Filter`-Reiter
    3. `temperature` auswählen im zweiten `Filter`-Reiter
-   4. ``°C` auswählen im dritten `Filter`-Reiter
+   4. `°C` auswählen im dritten `Filter`-Reiter
    5. `Past 1h` als Zeitraum auswählen
    6. Eventuell muss auf `SUBMIT` geklickt werden
 3. Der Graph der Temepratur ist nun sichtbar.
