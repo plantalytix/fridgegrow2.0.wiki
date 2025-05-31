@@ -31,7 +31,7 @@ Das Repository bietet erfahrenen und technisch versierten AnwenderInnen der Grow
 
 Für den regulären Gebrauch der Growbox ist dieses Repository nicht geeignet. Dafür wird die Verwendung der vollautomatischen Klimaprogramme von &ldquo;Fridge Grow 2.0&rdquo; empfohlen.
 
-Plantalytix bietet für dieses Repository und den Betrieb der Growbox im `direct mode`(???) __KEINEN SUPPORT__.
+Plantalytix bietet für dieses Repository und den Betrieb der Growbox im `direct mode` __KEINEN SUPPORT__.
 
 <a name="inhalt" />
 
@@ -100,7 +100,7 @@ Folgendes muss für eine eigene Steuerung im `direct mode` vorhanden sein. __Nur
 2. Ein Betriebssystem, welches up-to-date ist. Am besten eignet sich ein linux-basierendes Betriebssystem wie Ubuntu oder Raspberry Pi OS.
 3. Ein gemeinsames WLAN, mit dem die Growbox und der Computer verbunden sind. Das Verbinden der Growbox mit dem WLAN ist in der Originalbetriebsanleitung von Fridge Grow 2.0 unter dem Kaptiel "Verbindung mit dem Heimnetzwerk" zu finden (in der Originalbetriebsanleitung wird das WLAN als "Heimnetzwerk" bezeichnet).
 4. Eine fixe IP für den Steuerungscomputer.
-5. Am Steuerungscomputer ein Speicherplatz, wo die Daten der Docker-Container (inklusive Messdaten) liegen werden. Auf diesem Platz wird der unten genannte Ordner `fridgegrow2.0-main` entpackt werden. __Dieser Ordner muss auch für nicht-root (nicht-Admin) Benutzer volle Zugriffsrechte erlauben.__ Für die Installation werden ca. ??? MB Speicherplatz benötigt. Mit der Zeit wird der Platzbedarf Aufgrund der Messdaten anwachsen.
+5. Am Steuerungscomputer ein Speicherplatz, wo die Daten der Docker-Container (inklusive Messdaten) liegen werden. Auf diesem Platz wird der unten genannte Ordner `fridgegrow2.0-main` entpackt werden. __Dieser Ordner muss auch für nicht-root (nicht-Admin) Benutzer volle Zugriffsrechte erlauben.__ Für die Installation werden ca. 70 MB Speicherplatz benötigt. Mit der Zeit wird der Platzbedarf Aufgrund der Messdaten anwachsen.
 
 <a name="installationsschritt02" />
 
@@ -220,7 +220,7 @@ Nun sollten alle 10 Sekunden die aktuellen Werte, die über MQTT vom Modul über
    
 [[/images/plantalytix_nodered_errors.png]]
 
-   * Das Fenster mit diesen Fehlermeldungen kannst du mit `close` schließen.
+   * Das Fenster mit diesen Fehlermeldungen kannst du mit `Close` schließen.
 
 5. Ein Token im influxdb-node-server muss noch richtig gesetzt werden. Dazu
    1. Im Flow auf einen `influxdb-out`-node doppelklicken.
@@ -243,15 +243,12 @@ Nun sollten alle 10 Sekunden die aktuellen Werte, die über MQTT vom Modul über
    
    [[/images/plantalytix_nodered_done.png]]
           
-6. __Achtung__, wenn der Flow im nächsten gestartet wird, sind standardmäßig folgende Werte gesetzt. Diese Werte sind als `Global Environment Variables` unter den Settings in Node-RED gesetzt und hier zu finden:
+6. __Achtung__, wenn der Flow im nächsten Schritt gestartet wird, sind standardmäßig folgende Werte gesetzt. Diese Werte sind als `Global Environment Variables` unter den Settings in Node-RED gesetzt und hier zu finden:
 
-[[/images/]]
+[[/images/plantalytix_nodered_settings.png]]
 
-[[/images/]]
+[[/images/plantalytix_nodered_variables.png]]
 
-[[/images/]]
-
-[[/images/]]
    
 | Name der Variable | default-Wert | Beschreibung |
 | :--- | ---:| :---: |
@@ -269,31 +266,55 @@ Nun sollten alle 10 Sekunden die aktuellen Werte, die über MQTT vom Modul über
 | LIGHT_SUNRISE | 08:00 | ??? |
 | LIGHT_SUNSET | 22:00 | ??? |
 
-7. Den Flow mit `deploy` starten. Es kann kurz die Meldung aufscheinen "unused nodes"???
+7. Den Flow mit `deploy` starten. Es kann kurz die Meldung aufscheinen "unused nodes". Diese verschwindet nach einiger Zeit von alleine.
 
 [[/images/plantalytix_nodered_deploy.png]]
 
-8. In der Flow-Ansicht (Name??? Screenshot???) sollten nun jede Sekunde die Werte des Moduls einlangen. Dies ist durch kurzes Aufblinken der Nodes (???welcher) sichtbar (Screenshot???).
+[[/images/plantalytix_nodere_unusednodes.png]]
+
+
+8. In der Flow-Ansicht kommen nun alle zehn Sekunden die aktuellen Werte des Moduls an. Dies kann in den debug-Messages überprüft werden. In der Liste scheint alle zehn Sekunden eine neue Nachricht auf.
+
+[[/images/plantalytix_nodered_debug.png]]
+
 
 <a name="installationsschritt09" />
 
 ## 9. Überprüfen, ob Daten in influxdb ankommen und gespeichert werden
 1. In influxdb einloggen, wie <a href="#installationsschritt07">oben</a> beschrieben.
-2. Links auf `data explorer` klicken (Screenshot?). Der `data explorer` sollte sich öffnen (Screenshot?).
-3. Im `data explorer` unten Daten auswählen und darstellen lassen:
-   1. Anleitung schreiben???
+2. Links auf `Data Explorer` klicken (Screenshot?). Der `Data Explorer` öffnet sich. Dort nun Daten darstellen lassen, z.B. so:
+   1. `my_bucket` auswählen im Reiter `FROM`
+   2. `sensors` auswählen im ersten `Filter`-Reiter
+   3. `temperature` auswählen im zweiten `Filter`-Reiter
+   4. ``°C` auswählen im dritten `Filter`-Reiter
+   5. `Past 1h` als Zeitraum auswählen
+   6. Eventuell muss auf `SUBMIT` geklickt werden
+3. Der Graph der Temepratur ist nun sichtbar.
+
+[[/images/plantalytix_influxdb_graph.png]]
+
+
 
 <a name="installationsschritt10" />
 
 ## 10. Grafana einrichten und Daten darstellen
 1. In einem Browser am Steuerungcomputer zur Adresse [http://localhost:3000](http://localhost:3000) gehen.
-2. Dann öffnet sich der Login-Screen (???Screenshot) von Grafana. Dort mit folgenden Zugangsdaten einloggen:
+2. Dann öffnet sich der Login-Screen von Grafana. Dort mit folgenden Zugangsdaten einloggen:
    * user: `my_grafana_admin`
    * password: `my_grafana_password`
+  
+  [[/images/plantalytix_grafana_login.png]]
+
 3. Einrichten der Datenquelle (`data source`):
-   1. Im Grafana-Menü auf `Data sources` gehen
+   1. Im Grafana-Menü auf `Connections` -> `Data sources` klicken
    2. Dort auf `Add data source` klicken
+   
+   [[/images/plantalytix_grafana_datasources.png]]
+  
    3. Aus der Liste `Time series databases`: `InfluxDB` auswählen
+   
+   [[/images/plantalytix_grafana_timeseries.png]]
+   
    4. Dort in den `influxdb`-`Settings` folgendes eingeben:
 
 | Feld | Wert | Beschreibung |
@@ -304,8 +325,8 @@ Nun sollten alle 10 Sekunden die aktuellen Werte, die über MQTT vom Modul über
 | HTTP: Allowed cookies | leer lassen |  |
 | HTTP: Timeout | leer lassen |  |
 | Auth | `Basic Auth` aktivieren, den rest deaktiviert lassen |  |
-| Basic Auth Details: User | `my_grafana_admin` |  |
-| Basic Auth Details: Password | `my_grafana_password` |  |
+| Basic Auth Details: User | `my_influxdb_admin` |  |
+| Basic Auth Details: Password | `my_token`  |  |
 | Custom HTTP Headers | leer lassen |  |
 | InfluxDB Details: Database | `my_bucket` |  |
 | InfluxDB Details: User | `my_influxdb_admin` |  |
@@ -314,9 +335,14 @@ Nun sollten alle 10 Sekunden die aktuellen Werte, die über MQTT vom Modul über
 | InfluxDB Details: Min time interval | `1s` |  |
 | InfluxDB Details: Max series | Voreinstellung lassen (1000) |  |
 
-   5. Auf `Save & test` klicken
-   6. Es sollten die Meldungen `???` kommen.
+   [[/images/plantalytix_grafana_settings.png]]
 
+   5. Auf `Save & test` klicken
+   6. Es kommt die grüne Bestätigungsmeldung `datasource is working. 2 measurements found`
+
+   [[/images/plantalytix_grafana_success.png]]
+   
+   7. Dashboard ansehen: ??? to be implementet ???
 ---
 
 <a name="kurzanleitung" />
