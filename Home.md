@@ -164,8 +164,8 @@ Im Terminal sieht dies nach erfolgreichem Starten typischerweise so aus:
 <a name="installationsschritt06" />
 
 ## 6. Überprüfen, ob die Verbindung zwischen dem Modul und dem MQTT-Broker aktiv ist
-Dieser Schritt ist nicht zwingend notwendig, wird aber stark empfohlen. Ohne der funktionierenden Verbindung via MQTT zwischen dem Modul und dem MQTT-Broker funktionieren alle weitern Schritte nicht.\
-Mit dem Programm [MQTT-Explorer](https://mqtt-explorer.com/) kann die Verbindung einfach getestet werden. Dazu das Programm am Steuerungscomputer downloaden, installieren und öffnen. Dort folgende Werte einstellen (???Screenshot):
+Dieser Schritt ist nicht zwingend notwendig, wird aber stark empfohlen. Ohne der funktionierenden Verbindung via MQTT zwischen dem Modul und dem MQTT-Broker funktionieren die weitern Schritte nicht.\
+Mit dem Programm [MQTT-Explorer](https://mqtt-explorer.com/) kann die Verbindung einfach getestet werden. Dazu das Programm am Steuerungscomputer downloaden, installieren und öffnen. Dort folgende Werte einstellen:
    
 | Feld | Wert |
 | :--- | :--- |
@@ -178,8 +178,11 @@ Mit dem Programm [MQTT-Explorer](https://mqtt-explorer.com/) kann die Verbindung
 | Username | leer lassen |
 | Password | leer lassen |
 
+[[plantalytix_mqtt_explorer_settings.png]]
+
 Dann auf `CONNECT` klicken.\
-Nun sollten jede Sekunde die aktuellen Werte, die über MQTT vom Modul übertragen werden, im MQTT-Broker aufscheinen. Das Topic ist `/devices/plantalytix/status/sensors`.
+Nun sollten alle 10 Sekunden die aktuellen Werte, die über MQTT vom Modul übertragen werden, im MQTT-Broker als neue Nachrichten aufscheinen. Neue Nachrichten sind erkennbar, indem das Topic kurz aufblinkt. Hier ein Beispiel:
+[[plantalytix_mqtt_explorer_messages.png]]
 
 <a name="installationsschritt07" />
 
