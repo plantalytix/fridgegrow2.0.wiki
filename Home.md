@@ -90,6 +90,7 @@ Die einzelnen Installationsschritte:
 8. <a href="#installationsschritt08">Node-RED einrichten und Flow starten</a>
 9. <a href="#installationsschritt09">Überprüfen, ob Daten in influxdb ankommen und gespeichert werden</a>
 10. <a href="#installationsschritt10">Grafana einrichten und Daten darstellen</a>
+11. <a name="installationsschritt11" />Eigene Steuerung programmieren</a>
 
 <a name="installationsschritt01" />
 
@@ -252,7 +253,7 @@ Nun sollten alle 10 Sekunden die aktuellen Werte, die über MQTT vom Modul über
    
 | Name der Variable | default-Wert | Beschreibung |
 | :--- | ---:| :---: |
-| FAN_EXTERNAL_SETPOINT | 1 | ??? |
+| FAN_EXTERNAL_SETPOINT | 1 | Verweis auf config ??? |
 | TEMPERATURE_SETPOINT | 19 | ??? |
 | LIGHT_RANGETEMPERATURE_LOW | 20 | ??? |
 | LIGHT_RANGETEMPERATURE_HIGH | 21 | ??? |
@@ -343,6 +344,12 @@ Nun sollten alle 10 Sekunden die aktuellen Werte, die über MQTT vom Modul über
    [[/images/plantalytix_grafana_success.png]]
    
    7. Dashboard ansehen: ??? to be implementet ???
+   
+<a name="installationsschritt11" />
+
+## 11. Eigene Steuerung programmieren
+Kurzer Absatz bzgl. Node-RED programmieren.???
+
 ---
 
 <a name="kurzanleitung" />
