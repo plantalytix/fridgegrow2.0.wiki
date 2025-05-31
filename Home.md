@@ -350,7 +350,7 @@ Nun sollten alle 10 Sekunden die aktuellen Werte, die über MQTT vom Modul über
 ## 11. Eigene Steuerung programmieren
 Nun läuft die Beispielsteuerung in Node-RED. Mache dich mit dem Flow und den Nodes vertraut. Vor allem die Funktionalität der `Global Environment Variables` und `function` - Nodes müssen gut verstanden werden.
 
-Lese auch die <a href="#kurzanleitung"> technische Anleitung </a> genau sowie die [Konfigurations-Dokumentation](config) und [MQTT-Dokumentation](mqtt).
+Lese auch die <a href="#kurzanleitung"> technische Anleitung unten </a> genau sowie die [Konfigurations-Dokumentation](config) und [MQTT-Dokumentation](mqtt).
 
 Viel Spaß mit deiner individuellen Steuerung und teile erfolgreiche Projekte mit uns! (Link zu einem Forum oder social media???).
 
