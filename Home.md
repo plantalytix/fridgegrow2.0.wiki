@@ -251,21 +251,21 @@ Nun sollten alle 10 Sekunden die aktuellen Werte, die über MQTT vom Modul über
 [[/images/plantalytix_nodered_variables.png]]
 
    
-| Name der Variable | default-Wert | Beschreibung |
-| :--- | ---:| :---: |
-| FAN_EXTERNAL_SETPOINT | 1 | Verweis auf config ??? |
-| TEMPERATURE_SETPOINT | 19 | ??? |
-| LIGHT_RANGETEMPERATURE_LOW | 20 | ??? |
-| LIGHT_RANGETEMPERATURE_HIGH | 21 | ??? |
-| LIGHT_SETPOINT | 0.5 | ??? |
-| HUMIDITY_SETPOINT | 50 | ??? |
-| HUMIDITY_THRESHOLD_LOW | 45 | ??? |
-| HUMIDITY_THRESHOLD_HIGH | 55 | ??? |
-| CO2_SETPOINT | 6000 | ??? |
-| CO2_INJECT_DELAY | 120000 | ??? |
-| CO2_INJECT_DURATION | 500 | ??? |
-| LIGHT_SUNRISE | 08:00 | ??? |
-| LIGHT_SUNSET | 22:00 | ??? |
+| Name der Variable | default-Wert | Beschreibung | Wertebereich / Einheit |
+| :--- | ---:| :---: | :---: |
+| FAN_EXTERNAL_SETPOINT | 1 | Sollwert des externen Lüfters (Drehlüfter) | 0 - 1 (entspricht 0 - 100%) |
+| TEMPERATURE_SETPOINT | 19 | Sollwert der Temperatur | °C |
+| LIGHT_RANGETEMPERATURE_LOW | 20 | Untere Temperaturschranke, oberhalb der die Beleuchtung gedimmt wird | °C |
+| LIGHT_RANGETEMPERATURE_HIGH | 21 | Obere Temperaturschranke, oberhalb der die Beleuchtung auf 0 gedimmt wird | °C |
+| LIGHT_SETPOINT | 0.5 | Sollwert der Beleuchtung | 0 - 1 (entspricht 0 - 100%) |
+| HUMIDITY_SETPOINT | 50 | Sollwert der relativen Feuchte | 10??? - 90??? (in % rf) |
+| HUMIDITY_THRESHOLD_LOW | 45 | Untere Feuchtigkeitsschranke für die Regelung der Entfeuchtung | % rf |
+| HUMIDITY_THRESHOLD_HIGH | 55 | Obere Feuchtigkeitsschranke für die Regelung der Entfeuchtung | % rf |
+| CO2_SETPOINT | 6000 | Sollwert des CO2-Gehalts | ppm |
+| CO2_INJECT_DELAY | 120000 | Pause zwischen Ventilöffnungen der CO2-Zufuhr | ms (Millisekunden) |
+| CO2_INJECT_DURATION | 500 | Zeitspanne, in der das Ventil der CO2-Zufuhr offen bleibt | ms (Millisekunden) |
+| LIGHT_SUNRISE | 08:00 | Uhrzeit (UTC) zu der die Beleuchtung eingeschaltet wird | Uhrzeit in UTC | 
+| LIGHT_SUNSET | 22:00 |  Uhrzeit (UTC) zu der die Beleuchtuns ausgeschaltet wird | Uhrzeit in UTC |
 
 7. Den Flow mit `deploy` starten. Es kann kurz die Meldung aufscheinen "unused nodes". Diese verschwindet nach einiger Zeit von alleine.
 
@@ -352,7 +352,7 @@ Nun läuft die Beispielsteuerung in Node-RED. Mache dich mit dem Flow und den No
 
 Lese auch die <a href="#kurzanleitung"> technische Anleitung unten </a> genau sowie die [Konfigurations-Dokumentation](config) und [MQTT-Dokumentation](mqtt).
 
-Viel Spaß mit deiner individuellen Steuerung und teile erfolgreiche Projekte mit uns! (Link zu einem Forum oder social media???).
+Viel Spaß mit deiner individuellen Steuerung! Deine Projekte kannst du gerne mit uns unter #plantalytix ??? teilen!
 
 ---
 
