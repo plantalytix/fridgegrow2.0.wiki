@@ -37,7 +37,7 @@ Plantalytix bietet für dieses Repository und den Betrieb der Growbox im `direct
 
 ## Was beinhaltet das Repository?
 
-Das Repository beinhaltet die notwendigen Konfigurationsdateien für eine externe Steuerung im `direct mode` der Growbox &ldquo;Fridge Grow 2.0&rdquo;. Die nötige Anleitung dazu findest du hier in diesem Wiki weiter unten. Es handelt sich um ein Mimimalbeispiel, von dem ausgehend eigene Steuerungen programmiert werden können. Die Steuerung wird mit Docker-Containern von folgenden Softwareanwendungen realisiert:
+Das Repository beinhaltet die notwendigen Konfigurationsdateien für eine externe Steuerung im `direct mode` der Growbox &ldquo;Fridge Grow 2.0&rdquo;. Die nötige Anleitung dazu findest du hier in diesem Wiki weiter unten. Es handelt sich um ein Minimalbeispiel, von dem ausgehend eigene Steuerungen programmiert werden können. Die Steuerung wird mit Docker-Containern von folgenden Softwareanwendungen realisiert:
 * Eclipse Mosquitto (ein MQTT-Broker)
 * InfluxDB (ein Datenbankmanagementsystem)
 * Node-RED (ein grafisches Programmierwerkzeug)
@@ -76,7 +76,7 @@ Individuelle Steuerungen ermöglichen es, Fridge Grow 2.0 für Anwendungen absei
 
 # Schritt-für-Schritt Installationsanleitung
 Diese Anleitung ist gültig für einen Steuerungscomputer, der mit Ubuntu oder einer anderen Linux-Distribution (z.B. Raspberry Pi OS) läuft. Für andere Betriebssysteme müssen die Schritte entsprechend angepasst werden. In Links auf externe Anleitungen dort bitte immer die Anleitung für das entsprechende Betriebssystem verwenden.\
-Die Inbetriebnahme und die Bedienung des Moduls der Growbox sind ausführlich in der Originalbetriebsanleitung von Fridge Grow 2.0 beschrieben. Es wird einige Male auf diese Betriebsanleitung verwiesen. Downloade sie bitte und mache dich damit vertraut. Finden kannst du sie im [Infohub](https://www.plantalytix.com/infohub/) von plantalytix unter "Download" oder im direkten Link [hier](https://www.plantalytix.com/?jet_download=606673f4f8d551bdc11256d842a258e905341743).
+Die Inbetriebnahme und die Bedienung des Moduls der Growbox sind ausführlich in der Originalbetriebsanleitung von Fridge Grow 2.0 beschrieben. Es wird einige Male auf diese Betriebsanleitung verwiesen. Downloade sie bitte und mache dich damit vertraut. Finden kannst du sie im [Infohub](https://www.plantalytix.com/infohub/) von Plantalytix unter "Download" oder im direkten Link [hier](https://www.plantalytix.com/?jet_download=606673f4f8d551bdc11256d842a258e905341743).
 
 Die einzelnen Installationsschritte:
 
@@ -99,7 +99,7 @@ Die einzelnen Installationsschritte:
 Folgendes muss für eine eigene Steuerung im `direct mode` vorhanden sein. __Nur wenn die folgenden vier Punkte erfüllt sind, ist der Betrieb möglich!__
 1. Einen Steuerungscomputer, der während des Betriebs immer laufen muss (PC, Server, Mini-PC oder Ähnliches).
 2. Ein Betriebssystem, welches up-to-date ist. Am besten eignet sich ein linux-basierendes Betriebssystem wie Ubuntu oder Raspberry Pi OS.
-3. Ein gemeinsames WLAN, mit dem die Growbox und der Computer verbunden sind. Das Verbinden der Growbox mit dem WLAN ist in der Originalbetriebsanleitung von Fridge Grow 2.0 unter dem Kaptiel "Verbindung mit dem Heimnetzwerk" zu finden (in der Originalbetriebsanleitung wird das WLAN als "Heimnetzwerk" bezeichnet).
+3. Ein gemeinsames WLAN, mit dem die Growbox und der Computer verbunden sind. Das Verbinden der Growbox mit dem WLAN ist in der Originalbetriebsanleitung von Fridge Grow 2.0 unter dem Kapitel "Verbindung mit dem Heimnetzwerk" zu finden (in der Originalbetriebsanleitung wird das WLAN als "Heimnetzwerk" bezeichnet).
 4. Eine fixe IP für den Steuerungscomputer.
 5. Am Steuerungscomputer ein Speicherplatz, wo die Daten der Docker-Container (inklusive Messdaten) liegen werden. Auf diesem Platz wird der unten genannte Ordner `fridgegrow2.0-main` entpackt werden. __Dieser Ordner muss auch für nicht-root (nicht-Admin) Benutzer volle Zugriffsrechte erlauben.__ Für die Installation werden ca. 70 MB Speicherplatz benötigt. Mit der Zeit wird der Platzbedarf Aufgrund der Messdaten anwachsen.
 
@@ -251,8 +251,8 @@ Nun sollten alle 10 Sekunden die aktuellen Werte, die über MQTT vom Modul über
 [[/images/plantalytix_nodered_variables.png]]
 
    
-| Name der Variable | default-Wert | Beschreibung | Wertebereich / Einheit |
-| :--- | ---:| :---: | :---: |
+| Name der Variable | voreingestellter Wert | Beschreibung | Wertebereich / Einheit |
+| :--- | :---: | :---: | :---: |
 | FAN_EXTERNAL_SETPOINT | 1 | Sollwert des externen Lüfters (Drehlüfter) | 0 - 1 (entspricht 0 - 100%) |
 | TEMPERATURE_SETPOINT | 19 | Sollwert der Temperatur | °C |
 | LIGHT_RANGETEMPERATURE_LOW | 20 | Untere Temperaturschranke, oberhalb der die Beleuchtung gedimmt wird | °C |
@@ -261,7 +261,7 @@ Nun sollten alle 10 Sekunden die aktuellen Werte, die über MQTT vom Modul über
 | HUMIDITY_SETPOINT | 50 | Sollwert der relativen Feuchte | 10??? - 90??? (in % rf) |
 | HUMIDITY_THRESHOLD_LOW | 45 | Untere Feuchtigkeitsschranke für die Regelung der Entfeuchtung | % rf |
 | HUMIDITY_THRESHOLD_HIGH | 55 | Obere Feuchtigkeitsschranke für die Regelung der Entfeuchtung | % rf |
-| CO2_SETPOINT | 6000 | Sollwert des CO2-Gehalts | ppm |
+| CO2_SETPOINT | 6000 | Sollwert des CO2-Gehalts | ppm (parts per million) |
 | CO2_INJECT_DELAY | 120000 | Pause zwischen Ventilöffnungen der CO2-Zufuhr | ms (Millisekunden) |
 | CO2_INJECT_DURATION | 500 | Zeitspanne, in der das Ventil der CO2-Zufuhr offen bleibt | ms (Millisekunden) |
 | LIGHT_SUNRISE | 08:00 | Uhrzeit (UTC) zu der die Beleuchtung eingeschaltet wird | Uhrzeit in UTC | 
@@ -318,23 +318,23 @@ Nun sollten alle 10 Sekunden die aktuellen Werte, die über MQTT vom Modul über
    
    4. Dort in den `influxdb`-`Settings` folgendes eingeben:
 
-| Feld | Wert | Beschreibung |
-| :--- | :--- | :---: |
-| Name | frei wählbar, z.B. `influxdb` |  |
-| Query language | `InfluxQL` |  |
-| HTTP: URL | `http://plantalytix-influxdb:8086` |  |
-| HTTP: Allowed cookies | leer lassen |  |
-| HTTP: Timeout | leer lassen |  |
-| Auth | `Basic Auth` aktivieren, den rest deaktiviert lassen |  |
-| Basic Auth Details: User | `my_influxdb_admin` |  |
-| Basic Auth Details: Password | `my_token`  |  |
-| Custom HTTP Headers | leer lassen |  |
-| InfluxDB Details: Database | `my_bucket` |  |
-| InfluxDB Details: User | `my_influxdb_admin` |  |
-| InfluxDB Details: Password | `my_token` |  |
-| InfluxDB Details: HTTP Method| `POST` |  |
-| InfluxDB Details: Min time interval | `1s` |  |
-| InfluxDB Details: Max series | Voreinstellung lassen (1000) |  |
+| Feld | Wert |
+| :--- | :--- |
+| Name | frei wählbar, z.B. `influxdb` |
+| Query language | `InfluxQL` |
+| HTTP: URL | `http://plantalytix-influxdb:8086` |
+| HTTP: Allowed cookies | leer lassen |
+| HTTP: Timeout | leer lassen |
+| Auth | `Basic Auth` aktivieren, den rest deaktiviert lassen |
+| Basic Auth Details: User | `my_influxdb_admin` |
+| Basic Auth Details: Password | `my_token`  |
+| Custom HTTP Headers | leer lassen |
+| InfluxDB Details: Database | `my_bucket` |
+| InfluxDB Details: User | `my_influxdb_admin` |
+| InfluxDB Details: Password | `my_token` |
+| InfluxDB Details: HTTP Method| `POST` |
+| InfluxDB Details: Min time interval | `1s` |
+| InfluxDB Details: Max series | Voreinstellung lassen (1000) |
 
    [[/images/plantalytix_grafana_settings.png]]
 
