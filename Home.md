@@ -321,29 +321,50 @@ Nun sollten alle 10 Sekunden die aktuellen Werte, die über MQTT vom Modul über
 | Feld | Wert |
 | :--- | :--- |
 | Name | frei wählbar, z.B. `influxdb` |
-| Query language | `InfluxQL` |
+| Query language | `Flux` |
 | HTTP: URL | `http://plantalytix-influxdb:8086` |
 | HTTP: Allowed cookies | leer lassen |
 | HTTP: Timeout | leer lassen |
-| Auth | `Basic Auth` aktivieren, den rest deaktiviert lassen |
+| Auth | `Basic Auth` aktivieren, den Rest deaktiviert lassen |
 | Basic Auth Details: User | `my_influxdb_admin` |
 | Basic Auth Details: Password | `my_token`  |
 | Custom HTTP Headers | leer lassen |
-| InfluxDB Details: Database | `my_bucket` |
-| InfluxDB Details: User | `my_influxdb_admin` |
-| InfluxDB Details: Password | `my_token` |
-| InfluxDB Details: HTTP Method| `POST` |
+| InfluxDB Details: Organization | `my_org` |
+| InfluxDB Details: Token | `my_token` |
+| InfluxDB Details: Default Bucket | `my_bucket` |
 | InfluxDB Details: Min time interval | `1s` |
 | InfluxDB Details: Max series | Voreinstellung lassen (1000) |
 
    [[/images/plantalytix_grafana_settings.png]]
 
    5. Auf `Save & test` klicken
-   6. Es kommt die grüne Bestätigungsmeldung `datasource is working. 2 measurements found`
+   6. Es kommt die grüne Bestätigungsmeldung `datasource is working. 3 bucketes found`
 
    [[/images/plantalytix_grafana_success.png]]
    
-   7. Dashboard ansehen: ??? to be implementet ???
+   7. Dashboard importieren
+      1. Im Grafana-Menü auf `Dashboards` klicken
+      2. Rechts auf den blauen Button `New` klicken
+      3. `Import` auswählen
+      
+      [[/images/plantalytix_grafana_dashboard_import1.png]]
+      
+      4. Auf `Upload dashboard JSON file` klicken
+      
+      [[/images/plantalytix_grafana_dashboard_import2.png]]
+      
+      5. Die Datei `plantalytix dashboard.json` auswählen. Sie liegt im oben entpackten Ordner im Unterordner `plantalytix` -> `grafana` -> `dashboards`
+      6. In den `Options` unter `influxdb` auswählen: `influxdb default`
+      
+      [[/images/plantalytix_grafana_dashboard_import3.png]]
+      
+      7. Auf `Import` klicken.
+      
+      [[/images/plantalytix_grafana_dashboard_import4.png]]
+      
+      8. Das Dashboard ist nun unter `Dashboards` verfügbar und zeigt die Umweltdaten deiner Growbox an:
+      
+      [[/images/plantalytix_grafana_dashboard_import.png]]
    
 <a name="installationsschritt11" />
 
