@@ -335,9 +335,10 @@ Nun sollten alle 10 Sekunden die aktuellen Werte, die über MQTT vom Modul über
 | InfluxDB Details: Min time interval | `1s` |
 | InfluxDB Details: Max series | Voreinstellung lassen (1000) |
 
-   [[/images/plantalytix_grafana_settings.png]]
-
    5. Auf `Save & test` klicken
+   
+   [[/images/plantalytix_grafana_settings.png]]
+      
    6. Es kommt die grüne Bestätigungsmeldung `datasource is working. 3 bucketes found`
 
    [[/images/plantalytix_grafana_success.png]]
@@ -364,7 +365,7 @@ Nun sollten alle 10 Sekunden die aktuellen Werte, die über MQTT vom Modul über
       
       8. Das Dashboard ist nun unter `Dashboards` verfügbar und zeigt die Umweltdaten deiner Growbox an:
       
-      [[/images/plantalytix_grafana_dashboard_import.png]]
+      [[/images/plantalytix_grafana_dashboard.png]]
    
 <a name="installationsschritt11" />
 
